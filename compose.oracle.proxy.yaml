@@ -1,0 +1,11 @@
+services:
+  simetri:
+    networks:
+      default: {}
+      simetri_proxy:
+        aliases:
+          - simetri-web
+
+networks:
+  simetri_proxy:
+    external: true

@@ -1,0 +1,33 @@
+# Tambahkan blok ini ke Caddyfile VM dan isi hash bcrypt di server.
+admin.simetribloksetpanel.com {
+    route {
+        basic_auth {
+            pengelola GANTI_DENGAN_HASH_BCRYPT
+        }
+
+        header Cache-Control "no-store"
+        redir / /admin 302
+
+        # Browser mengirim Origin untuk POST. Tolak origin lain sebelum
+        # menerjemahkan permintaan ke origin localhost milik editor.
+        @originLain {
+            path /__local-publish
+            not header Origin https://admin.simetribloksetpanel.com
+        }
+        respond @originLain "Origin tidak diizinkan" 403
+
+        handle /__local-publish {
+            reverse_proxy simetri-web:4322 {
+                header_up Host localhost:4322
+                header_up Origin http://localhost:4322
+                header_up -Authorization
+            }
+        }
+
+        handle {
+            reverse_proxy simetri-web:4322 {
+                header_up -Authorization
+            }
+        }
+    }
+}

@@ -109,3 +109,47 @@ systemctl --user is-active hermes-gateway.service
 Buka admin dari komputer operator lewat SSH tunnel ke port `4322`, misalnya dengan `ssh -N -L 14322:127.0.0.1:4322 opc@HOST_ORACLE`. Gunakan konfigurasi SSH operator dan buka `http://127.0.0.1:14322/admin`. Simpan kredensial secara lokal.
 
 Selama uji ini, gunakan nama proyek Compose `simetri` dan pertahankan kedua port di localhost. Biarkan konfigurasi Caddy dan proyek `n8n` seperti saat inventaris. Jika perlu menghentikan uji, jalankan `sudo docker compose -p simetri -f compose.oracle.yaml stop simetri`. Penempatan Oracle Database dan migrasi JSON dikerjakan pada tahap terpisah.
+
+### Login admin dari HP atau komputer lain
+
+Konfigurasi contoh [Caddyfile admin](deploy/Caddyfile.admin.example) membuka
+`https://admin.simetribloksetpanel.com/admin` dengan dialog login browser.
+Ia melindungi editor dan permintaan terbit, dan hanya menerima permintaan
+terbit dari origin admin tersebut. Rute situs publik tetap menuju port
+`4321` dan akses lewat SSH tunnel tetap tersedia. Draf editor masih tersimpan
+di browser masing-masing, sedangkan artikel yang diterbitkan tersimpan di VM.
+
+1. Pastikan `simetri_proxy` sudah ada dan Caddy terhubung. Agar Simetri
+   otomatis bergabung lagi saat container dibuat ulang, gunakan kedua file
+   Compose untuk deploy berikutnya. Tidak perlu membuat ulang container yang
+   sekarang selama alias `simetri-web` di jaringan itu masih aktif.
+
+   ```bash
+   sudo docker compose -p simetri -f compose.oracle.yaml -f compose.oracle.proxy.yaml config --quiet
+   ```
+
+   Saat suatu hari container Caddy dibuat ulang, sambungkan kembali
+   `n8n-caddy-1` ke `simetri_proxy` atau daftarkan jaringan eksternal itu
+   untuk layanan Caddy di konfigurasi Compose n8n pada jadwal pemeliharaan.
+
+2. Di VM, buat hash password dengan perintah interaktif berikut. Simpan
+   password di pengelola kata sandi. Masukkan hanya hasil hash ke Caddyfile VM,
+   dan jangan commit hash atau password ke repo.
+
+   ```bash
+   sudo docker exec -it n8n-caddy-1 caddy hash-password
+   ```
+
+3. Cadangkan `/opt/n8n/Caddyfile` dan tambahkan blok contoh admin ke file
+   yang sama. Ganti `GANTI_DENGAN_HASH_BCRYPT` dengan hasil hash. Ubah
+   `pengelola` jika ingin memakai nama login lain. Jalankan `caddy validate`
+   lalu `caddy reload` di container Caddy seperti pada uji deploy. File
+   konfigurasi situs n8n dan Simetri yang sudah aktif tetap disertakan.
+4. Tambahkan record `CNAME` bernama `admin` di Hostinger dengan target
+   `simetribloksetpanel.com`. Setelah HTTPS aktif, pastikan admin tanpa
+   kredensial mendapat `401`, login yang benar membuka editor, dan domain
+   publik tetap mengembalikan `404` untuk `/admin`. Coba terbitkan dan tarik
+   artikel uji dari admin, lalu cek situs dan n8n.
+
+Panduan login browser ini memakai [HTTP Basic Auth di Caddy](https://caddyserver.com/docs/caddyfile/directives/basic_auth).
+Gunakan jendela privat di perangkat bersama, lalu tutup jendela itu saat selesai.
