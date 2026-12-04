@@ -142,7 +142,7 @@ di browser masing-masing, sedangkan artikel yang diterbitkan tersimpan di VM.
 
 3. Cadangkan `/opt/n8n/Caddyfile` dan tambahkan blok contoh admin ke file
    yang sama. Ganti `GANTI_DENGAN_HASH_BCRYPT` dengan hasil hash. Ubah
-   `pengelola` jika ingin memakai nama login lain. Jalankan `caddy validate`
+   `admin` jika ingin memakai nama login lain. Jalankan `caddy validate`
    lalu `caddy reload` di container Caddy seperti pada uji deploy. File
    konfigurasi situs n8n dan Simetri yang sudah aktif tetap disertakan.
 4. Tambahkan record `CNAME` bernama `admin` di Hostinger dengan target
@@ -153,3 +153,29 @@ di browser masing-masing, sedangkan artikel yang diterbitkan tersimpan di VM.
 
 Panduan login browser ini memakai [HTTP Basic Auth di Caddy](https://caddyserver.com/docs/caddyfile/directives/basic_auth).
 Gunakan jendela privat di perangkat bersama, lalu tutup jendela itu saat selesai.
+
+### Status deploy publik 5 Desember 2026
+
+- Situs publik aktif di `https://simetribloksetpanel.com/` dan
+  `https://www.simetribloksetpanel.com/`. DNS dikelola di Hostinger.
+  Record `A @` mengarah ke VM Oracle. Record `www` dan `admin` memakai
+  CNAME ke domain utama.
+- Editor aktif di `https://admin.simetribloksetpanel.com/admin`. Username
+  produksi adalah `admin`. Login dari browser sudah berhasil. HTTPS tanpa
+  login mengembalikan `401` di subdomain admin, sementara `/admin` di situs
+  publik mengembalikan `404`. Untuk akses harian, buka editor langsung dari
+  browser HP atau komputer. Simpan password di pengelola kata sandi.
+- Caddy di VM memakai port `4321` untuk situs dan `4322` untuk editor.
+  Container Caddy dan Simetri terhubung ke `simetri_proxy`, dengan alias
+  `simetri-web` untuk Simetri. n8n masih merespons `200` sesudah reload
+  Caddy. Simpan konfigurasi produksi dan hash hanya di VM.
+- Koneksi jaringan pada deployment aktif dipasang langsung ke container.
+  Jalankan deploy Simetri berikutnya dengan
+  `-f compose.oracle.yaml -f compose.oracle.proxy.yaml` supaya alias
+  tetap terpasang saat Simetri dibuat ulang. Jika Caddy dibuat ulang,
+  sambungkan kembali ke `simetri_proxy` dan cek situs, admin, serta n8n.
+- Artikel yang diterbitkan tersimpan di volume VM `./data:/data`.
+  Penerbitan tidak membuat commit Git. Draf masih tersimpan di browser.
+  Oracle Database, draf lintas perangkat, dan penjadwalan lewat n8n belum
+  dikerjakan. Akses admin browser sudah selesai, sehingga pekerjaan itu
+  bisa dilanjutkan nanti.

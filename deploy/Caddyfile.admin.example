@@ -2,7 +2,7 @@
 admin.simetribloksetpanel.com {
     route {
         basic_auth {
-            pengelola GANTI_DENGAN_HASH_BCRYPT
+            admin GANTI_DENGAN_HASH_BCRYPT
         }
 
         header Cache-Control "no-store"
