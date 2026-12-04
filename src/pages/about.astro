@@ -1,0 +1,47 @@
+---
+import CatalogLayout from '../layouts/CatalogLayout.astro';
+import { whatsapp } from '../data/catalog';
+
+const milestones = [
+  { year: '2007', role: 'Staf Estimator', detail: 'Mulai di Simetri dengan pekerjaan estimasi kebutuhan dan biaya panel listrik.' },
+  { year: '2010', role: 'Sales Engineer', detail: 'Beralih ke konsultasi dan penjualan panel listrik dengan bekal pengalaman estimasi.' },
+  { year: '2017', role: 'Team Leader Sales', detail: 'Memimpin tim penjualan dan mendampingi pembahasan proyek.' },
+  { year: '2022', role: 'Sales Manager sampai sekarang', detail: 'Melanjutkan pendampingan kebutuhan panel listrik untuk proyek.' },
+];
+---
+<CatalogLayout title="Tentang Tri Yudhi | Konsultasi Panel Listrik Simetri" description="Kenali Tri Yudhi, kontak konsultasi panel listrik Simetri untuk proyek BlokSeT, Matrix, dan panel lokal." image="/img/yudi-sales-simetri.webp">
+  <section class="catalog-intro">
+    <div class="wrap profile-grid">
+      <div>
+        <p class="catalog-path"><a href="/">Beranda</a> / Tentang Yudhi</p>
+        <p class="kicker">Kontak proyek Simetri · Jakarta</p>
+        <h1>Tri Yudhi</h1>
+        <p>Saya membantu kontraktor, konsultan, dan tim pengadaan membahas pilihan panel listrik sesuai dokumen proyek. Pengalaman saya bermula dari estimasi panel di Simetri pada 2007.</p>
+        <div class="actions"><a class="btn btn-lime" href={whatsapp()}>Hubungi Yudhi via WhatsApp</a></div>
+      </div>
+      <img class="profile-photo" src="/img/yudi-sales-simetri.webp" alt="Tri Yudhi, kontak konsultasi panel listrik Simetri" />
+    </div>
+  </section>
+  <section class="wrap section">
+    <h2>Dari estimator ke Sales Manager</h2>
+    <ol class="career-list">
+      {milestones.map(({ year, role, detail }) => <li><time datetime={year}>{year}</time><div><h3>{role}</h3><p>{detail}</p></div></li>)}
+    </ol>
+  </section>
+  <section class="catalog-support">
+    <div class="wrap section">
+      <h2>Bahas panel berdasarkan kebutuhan proyek</h2>
+      <p>Kirim diagram satu garis, daftar beban, atau spesifikasi yang sudah tersedia. Kita bisa mulai dari fungsi panel dan batas lingkup penawaran.</p>
+      <div class="actions"><a class="btn btn-dark" href="/panel-blokset">Panel BlokSeT</a><a class="btn btn-light" href="/panel-matrix">Panel Matrix</a><a class="btn btn-light" href="/panel-lokal">Panel Lokal</a></div>
+    </div>
+  </section>
+</CatalogLayout>
+<style>
+  .profile-grid { display:grid; grid-template-columns:1fr minmax(200px,30%); align-items:center; gap:2rem; }
+  .profile-photo { width:min(100%,320px); aspect-ratio:1; object-fit:cover; border-radius:2rem .6rem; }
+  .career-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; padding:0; margin:1.4rem 0 0; list-style:none; }
+  .career-list li { display:grid; grid-template-columns:auto 1fr; gap:1rem; padding:1.2rem; border:1px solid var(--line); background:white; border-radius:.65rem; }
+  .career-list time { color:#17645c; font-weight:800; }
+  .career-list p { margin-top:.4rem; color:var(--muted); line-height:1.6; }
+  @media(max-width:700px) { .profile-grid,.career-list { grid-template-columns:1fr; } }
+</style>

@@ -1,0 +1,22 @@
+---
+import ArticleEditor from '../../components/ArticleEditor';
+
+export const prerender = false;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Editor artikel lokal | Simetri</title>
+  </head>
+  <body>
+    <ArticleEditor client:only="react" />
+  </body>
+</html>
+<style is:global>
+  html { color-scheme:light; font-family:system-ui,sans-serif; background:#f0f5f2; color:#142d27; }
+  body { margin:0; }
+  button, input, textarea { font:inherit; }
+</style>

@@ -1,0 +1,17 @@
+---
+import { readPublishedArticle } from '../data/published';
+import LegacyArticle from '../components/LegacyArticle.astro';
+import PublishedArticle from '../components/PublishedArticle.astro';
+import CatalogLayout from '../layouts/CatalogLayout.astro';
+
+export const prerender = false;
+const slug = Astro.params.slug ?? '';
+const article = await readPublishedArticle(slug);
+const legacy = (import.meta.env.LEGACY_ARTICLE_SLUGS ?? '').split(',').map(item => item.trim()).filter(Boolean).includes(slug);
+if (!article && !legacy) Astro.response.status = 404;
+---
+{article ? <PublishedArticle article={article} /> : legacy ? <LegacyArticle /> : (
+  <CatalogLayout title="Halaman tidak ditemukan | Simetri" description="Halaman yang dicari tidak tersedia.">
+    <section class="wrap section"><h1>Halaman tidak ditemukan</h1><a class="text-link" href="/artikel">Lihat daftar artikel</a></section>
+  </CatalogLayout>
+)}

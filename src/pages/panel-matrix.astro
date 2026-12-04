@@ -1,0 +1,36 @@
+---
+import CatalogLayout from '../layouts/CatalogLayout.astro';
+import { matrixImages, whatsapp } from '../data/catalog';
+
+const descriptions = [
+  'Kabinet berdiri di lantai. Periksa luas area, jalur membawa kabinet, dan ruang kerja untuk pemeliharaan.',
+  'Kabinet dipasang di dinding. Periksa bidang pemasangan, posisi kabel, dan ruang untuk membuka pintu.',
+];
+---
+<CatalogLayout title="Panel Matrix Simetri | Floor-standing & Wall-mounted" description="Bandingkan kabinet Panel Matrix floor-standing dan wall-mounted sesuai fungsi panel, ruang pemasangan, dan akses kabel." image={matrixImages[0].image}>
+  <section class="catalog-intro">
+    <div class="wrap">
+      <p class="catalog-path"><a href="/">Beranda</a> / Matrix</p>
+      <p class="kicker">Kabinet panel tegangan rendah</p>
+      <h1>Panel Matrix Simetri</h1>
+      <p>Pilih kabinet berdiri atau kabinet dinding sesuai fungsi panel, ruang yang tersedia, dan akses kabel proyek Anda.</p>
+      <div class="actions"><a class="btn btn-lime" href={whatsapp('Matrix')}>Konsultasi Panel Matrix</a></div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <h2>Dua bentuk kabinet Matrix</h2>
+    <div class="catalog-cards">
+      {matrixImages.map(({name, image}, index) => <article class="catalog-card">
+        <img src={image} loading="lazy" alt={`Kabinet Panel Matrix ${name}`} />
+        <div class="card-body"><h3>{name}</h3><p>{descriptions[index]}</p><a class="text-link" href={whatsapp(`Matrix ${name}`)}>Bahas Matrix {name}</a></div>
+      </article>)}
+    </div>
+  </section>
+  <section class="catalog-support">
+    <div class="wrap section">
+      <h2>Siapkan informasi ruang panel</h2>
+      <p>Kirim fungsi panel dan ukuran ruang yang tersedia. Jika ada, sertakan gambar tata letak, posisi masuk kabel, serta diagram satu garis agar pilihan kabinet bisa dibahas sesuai proyek.</p>
+      <a class="text-link" href="/panel-lokal">Lihat juga pilihan panel lokal</a>
+    </div>
+  </section>
+</CatalogLayout>

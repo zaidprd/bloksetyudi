@@ -1,0 +1,334 @@
+---
+import CatalogLayout from '../layouts/CatalogLayout.astro';
+import { products, matrixImages, bloksetTypes, schneiderLink, typeImage, whatsapp } from '../data/catalog';
+
+const title = 'Panel Listrik BlokSeT Simetri Jakarta | Konsultasi & Penawaran';
+const description = 'Konsultasi panel listrik BlokSeT Schneider Electric dengan Tri Yudhi, sales Simetri di Jakarta. Pelajari tipe untuk LVMDP dan kendali motor, lalu kirim spesifikasi proyek.';
+const lines = [
+  { name: 'BlokSeT', label: 'Schneider Electric', href: '/panel-blokset', image: '/img/blokset-konstruksi.webp', alt: 'Detail konstruksi panel BlokSeT', text: 'Lima tipe untuk distribusi daya, kompensasi daya reaktif, dan kendali motor.' },
+  { name: 'Matrix', label: 'Panel tegangan rendah', href: '/panel-matrix', image: '/img/matrix-wall-mounted.webp', alt: 'Kabinet Matrix wall-mounted dari brosur Matrix', text: 'Dua bentuk kabinet untuk kebutuhan ruang proyek, floor-standing dan wall-mounted.' },
+  { name: 'Panel Lokal', label: 'Panel listrik', href: '/panel-lokal', image: '/img/Panel-LVMDP-Simetri.webp', alt: 'Tampak depan kabinet LVMDP standar lokal', text: 'LVMDP, panel distribusi, panel genset PKG, dan kapasitor bank.' },
+];
+const site = Astro.site!.href;
+const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Simetri BlokSeT Panel', url: site, inLanguage: 'id', description };
+---
+<CatalogLayout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="cover">
+    {lines.map((line, i) => <img class="cover-photo" data-hero-image={i} hidden={i !== 0} src={line.image} alt={line.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'}/>)}
+    <div class="cover-shade"></div>
+    <div class="wrap cover-inner">
+      <div class="cover-copy"><p class="overline">Konsultasi &amp; penjualan panel · Jakarta</p>
+        <h1>Panel listrik<br/><em>BlokSeT</em> Simetri</h1>
+        <p class="cover-lede">Panel BlokSeT Schneider Electric untuk distribusi daya dan kendali motor. Bahas kebutuhan proyek Anda dengan Tri Yudhi di Jakarta.</p>
+        <div class="actions"><a class="btn btn-lime" href={whatsapp('BlokSeT')}>Bahas proyek dengan Yudhi <i class="arrow-up" aria-hidden="true"></i></a><a class="btn cover-link" href="#pilih-tipe">Kenali tipe BlokSeT</a></div>
+      </div>
+      <div class="slide-picks" aria-label="Pilihan foto panel" hidden>{lines.map((line,i) => <button data-slide={i} data-caption={line.alt} data-name={line.name} data-detail={line.href} data-text={line.text} data-contact={whatsapp(line.name)} aria-label={`Lihat foto ${line.name}`} aria-pressed={i === 0 ? 'true' : 'false'}>{line.name}</button>)}</div>
+      <span class="image-credit" aria-live="polite">{lines[0].alt}</span>
+    </div>
+  </section>
+
+  <section class="service-band" aria-labelledby="service-heading">
+    <div class="wrap">
+      <div class="service-heading">
+        <p class="kicker">Konsultasi dengan Tri Yudhi</p>
+        <h2 id="service-heading">Butuh panel listrik <em>untuk proyek Anda?</em></h2>
+      </div>
+      <div class="service-options">
+        <a href="#pilih-tipe">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="5" width="31" height="37" rx="4"/><path d="M26 11 17 25h8l-3 11 10-15h-8z"/></svg></span>
+          <h3>Panelnya untuk apa?</h3>
+          <p>Untuk distribusi utama (LVMDP), kendali motor, atau kapasitor bank? Pilih dulu fungsinya untuk melihat tipe BlokSeT yang sesuai.</p>
+          <span class="service-action">Lihat tipe BlokSeT</span>
+        </a>
+        <a href="/panel-blokset#pilih-panel">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="16" height="29" rx="2"/><rect x="25" y="6" width="19" height="35" rx="2"/><path d="M9 19h6m15-6h9m-9 5h9M9 29v4m21-6v6"/></svg></span>
+          <h3>Spesifikasi sudah menyebut BlokSeT?</h3>
+          <p>Kalau BlokSeT sudah tercantum, cek tipe yang diminta. Kalau pilihannya masih terbuka, lihat juga kabinet Matrix dan panel lokal.</p>
+          <span class="service-action">Lihat katalog BlokSeT</span>
+        </a>
+        <a href="#penawaran">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h19l9 9v27a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M29 5v9h9M15 21h15m-15 7h15m-15 7h8"/></svg></span>
+          <h3>Mau minta penawaran?</h3>
+          <p>Sudah punya diagram satu garis (SLD), daftar beban, atau lokasi proyek? Kirim data yang tersedia ke Yudhi untuk mulai membahas penawaran.</p>
+          <span class="service-action">Siapkan data proyek</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap selector" id="pilih-tipe" aria-labelledby="pilih-heading">
+    <div class="selector-copy"><p class="kicker">Panduan aplikasi BlokSeT</p>
+      <h2 id="pilih-heading">Pilih tipe BlokSeT sesuai fungsi panel</h2>
+      <p>Untuk <strong>LVMDP</strong>, panel menerima suplai utama lalu membagikannya ke feeder. BlokSeT tipe D dirancang untuk fungsi distribusi ini. Untuk pompa yang perlu diatur kecepatannya, pelajari tipe Ms. Jika tim pemeliharaan membutuhkan unit kendali motor yang dapat ditarik dari kabinet, lihat tipe Mw.</p>
+      <div class="choice-list" aria-label="Pilih aplikasi BlokSeT">
+        {bloksetTypes.map((type, i) => <a href={`/panel-blokset#tipe-${type.code.toLowerCase()}`} data-pick={type.code} class:list={[i === 0 && 'selected']}><b>{type.code}</b><span>{type.name}</span><span aria-hidden="true">→</span></a>)}
+      </div>
+    </div>
+    <div class="specimen" aria-live="polite">
+      {bloksetTypes.map((type, i) => <figure data-model={type.code} hidden={i !== 0}>
+        <div class="specimen-photo"><span aria-hidden="true">{type.code}</span><img src={typeImage(type.code)} class:list={[type.code === 'D' && 'blokset-d-cutout']} loading="lazy" alt={`Kabinet BlokSeT tipe ${type.code}`}/></div>
+        <figcaption><small>{type.original}</small><h3>BlokSeT tipe {type.code}</h3><p>{type.text}</p><a class="text-link" href={`/panel-blokset#tipe-${type.code.toLowerCase()}`}>Baca selengkapnya tentang tipe {type.code}</a></figcaption>
+      </figure>)}
+    </div>
+    <p class="source-line">Foto tipe D dari situs PT Simetri Putra Perkasa. Tipe lainnya mengacu pada brosur Simetri. <a href={schneiderLink}>Referensi produk Schneider Electric ↗</a></p>
+  </section>
+
+  <section class="range" id="produk"><div class="wrap section">
+    <div class="section-heading"><div><p class="kicker">Katalog Simetri</p><h2>BlokSeT, Matrix, atau panel lokal?</h2></div></div>
+    <p class="range-intro">Periksa spesifikasi konsultan terlebih dahulu. Jika dokumen menyebut sistem BlokSeT, mulai dari tipe dan fungsi yang diminta. Untuk Matrix, lihat bentuk kabinet dan ruang pemasangannya. Jika yang disebut adalah fungsi seperti LVMDP atau panel genset, telusuri lini standar lokal lalu cocokkan persyaratan teknisnya.</p>
+    <div class="line-grid">{lines.map(item => <a class="line-card" href={item.href}><div class="line-img"><img src={item.image} loading="lazy" alt={item.alt}/></div><div class="line-body"><small>{item.label}</small><h3>{item.name} <i class="arrow-up" aria-hidden="true"></i></h3><p>{item.text}</p></div></a>)}</div>
+  </div></section>
+
+  <div class="wrap catalogue-facts"><div class="facts">
+      <a href="/panel-blokset"><b>{bloksetTypes.length}</b> tipe BlokSeT</a>
+      <a href="/panel-matrix"><b>{matrixImages.length}</b> bentuk kabinet Matrix</a>
+      <a href="/panel-lokal"><b>{products.length}</b> aplikasi panel lokal</a>
+    </div></div>
+  <section class="wrap sales-feature" id="penawaran">
+    <div><figure class="consult-photo"><img src="/img/matrix-wall-mounted.webp" loading="lazy" alt="Contoh kabinet Matrix untuk pemasangan di dinding"/><figcaption>Panel Matrix · Wall-mounted</figcaption></figure></div><div><p class="kicker">Menyiapkan penawaran</p><h2>Mulai dari diagram satu garis.</h2>
+      <p>Dua panel dengan arus nominal yang sama bisa memiliki jumlah feeder, jenis pemutus, dan ukuran kabinet yang berbeda. Saat membandingkan harga, pastikan konfigurasi panel dan lingkupnya setara, termasuk pengujian, pengiriman, serta instalasi jika diperlukan. Untuk mulai membahas penawaran, kirim data yang sudah tersedia ke Yudhi.</p><dl>
+        <div><dt>Diagram &amp; beban</dt><dd>Diagram satu garis (SLD), daftar feeder, dan beban motor atau distribusi.</dd></div>
+        <div><dt>Ruang panel</dt><dd>Ukuran ruang, arah masuk kabel, dan akses untuk pemeliharaan.</dd></div>
+        <div><dt>Lokasi &amp; jadwal</dt><dd>Lokasi proyek, target pengiriman, dan lingkup pekerjaan yang ingin ditawarkan.</dd></div>
+      </dl>
+      <div class="actions"><a class="btn btn-dark" href={whatsapp('BlokSeT')}>Diskusikan spesifikasi <i class="arrow-up" aria-hidden="true"></i></a><a class="text-link" href="/about">Profil Tri Yudhi →</a></div>
+    </div>
+  </section>
+  <section class="panel-gallery" aria-labelledby="gallery-title"><div class="wrap">
+    <p class="kicker">Galeri aplikasi</p><h2 id="gallery-title">Kenali bentuk panel lokal.</h2></div>
+    <div class="gallery-strip" tabindex="0" aria-label="Foto panel lokal">{products.map(product => <figure><img src={product.image} loading="lazy" alt={product.name}/><figcaption><strong>{product.name}</strong><p>{product.text}</p><a class="text-link" href={`/panel-lokal#${product.id}`}>Detail {product.name}</a></figcaption></figure>)}</div>
+    <div class="wrap gallery-controls" hidden><button data-dir="-1" aria-label="Foto sebelumnya">← Sebelumnya</button><button data-dir="1" aria-label="Foto berikutnya">Berikutnya →</button></div>
+  </section>
+  <aside class="reading"><div class="wrap"><div><p class="kicker">Artikel BlokSeT</p><h2>Apa itu panel BlokSeT?</h2><p>Kenali lima tipe BlokSeT, contoh pemakaiannya, dan data yang menentukan penawaran proyek.</p></div><a class="btn btn-dark" href="/apa-itu-panel-blokset">Baca artikel BlokSeT</a></div></aside>
+</CatalogLayout>
+<script>
+  const picks = document.querySelector<HTMLElement>('.slide-picks');
+  if (picks) {
+    picks.hidden = false;
+    const buttons = picks.querySelectorAll<HTMLButtonElement>('button');
+    const images = document.querySelectorAll<HTMLImageElement>('[data-hero-image]');
+    const caption = document.querySelector('.image-credit');
+    const heading = document.querySelector<HTMLElement>('.cover h1 em');
+    const lede = document.querySelector<HTMLElement>('.cover-lede');
+    const detail = document.querySelector<HTMLAnchorElement>('.cover-link');
+    const contact = document.querySelector<HTMLAnchorElement>('.cover .btn');
+    const originalText = lede?.textContent ?? '';
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+      images.forEach((image,i) => image.hidden = i !== index);
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      if (heading) heading.textContent = button.dataset.name ?? '';
+      if (lede) lede.textContent = index === 0 ? originalText : button.dataset.text ?? '';
+      if (detail) {
+        detail.href = index === 0 ? '#pilih-tipe' : button.dataset.detail ?? '#produk';
+        detail.textContent = index === 0 ? 'Kenali tipe BlokSeT' : 'Pelajari ' + button.dataset.name;
+      }
+      if (contact && button.dataset.contact) contact.href = button.dataset.contact;
+      if (caption) caption.textContent = button.dataset.caption ?? '';
+    }));
+  }
+
+  const strip = document.querySelector<HTMLElement>('.gallery-strip');
+  const controls = document.querySelector<HTMLElement>('.gallery-controls');
+  if (strip && controls) {
+    const update = () => {
+      const end = strip.scrollWidth - strip.clientWidth;
+      controls.hidden = end <= 1;
+      for (const button of controls.querySelectorAll('button')) {
+        button.disabled = button.dataset.dir === '-1' ? strip.scrollLeft <= 1 : strip.scrollLeft >= end - 1;
+      }
+    };
+    controls.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+      const step = strip.children[1].getBoundingClientRect().left - strip.children[0].getBoundingClientRect().left;
+      strip.scrollBy({left:Number(button.dataset.dir) * step, behavior:'instant'});
+    }));
+    strip.addEventListener('scroll', update, {passive:true});
+    new ResizeObserver(update).observe(strip);
+    update();
+  }
+
+  const figures = document.querySelectorAll<HTMLElement>('[data-model]');
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-pick]');
+  for (const link of links) {
+    link.setAttribute('role', 'button');
+    link.setAttribute('aria-pressed', String(link.classList.contains('selected')));
+    link.addEventListener('keydown', event => {
+      if (event.key === ' ') { event.preventDefault(); link.click(); }
+    });
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      for (const figure of figures) figure.hidden = figure.dataset.model !== link.dataset.pick;
+      for (const item of links) {
+        item.classList.toggle('selected', item === link);
+        item.setAttribute('aria-pressed', String(item === link));
+      }
+    });
+  }
+</script>
+<style>
+  .cover { position:relative; isolation:isolate; overflow:hidden; color:#fff; background:#09291f; }
+  .cover-photo,.cover-shade { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+  .cover-photo { object-fit:cover; object-position:50% 49%; width:100%; }
+  .cover-shade { background:linear-gradient(90deg,#102c22 15%,#102c22 39%,rgba(16,44,34,.93) 48%,rgba(16,44,34,.2) 75%,rgba(16,44,34,.14)),linear-gradient(0deg,#091d16aa,transparent 22%); }
+  .cover-inner { min-height:clamp(490px,44vw,650px); display:flex; align-items:center; position:relative; padding-block:3.4rem; }
+  .cover-copy { width:59%; }
+  .overline,.specimen small { font-size:.72rem; letter-spacing:.13em; text-transform:uppercase; font-weight:750; }
+  .overline { color:#e0f1ae; }
+  .cover h1 { font-size:clamp(3.6rem,6.7vw,6.8rem); letter-spacing:-.065em; line-height:.99; margin:1.25rem 0; font-weight:580; }
+  .cover h1 em { color:#d3f476; font-weight:780; }
+  .cover-lede { max-width:51ch; font-size:clamp(1rem,1.45vw,1.18rem); line-height:1.62; color:#f0f5eb; }
+  .cover .actions,.sales-feature .actions { align-items:center; gap:1.3rem; }
+  .cover-link { text-decoration:underline; text-underline-offset:5px; font-weight:650; }
+  .image-credit { position:absolute; bottom:1rem; right:0; color:white; background:#193024db; padding:.35rem .6rem; font-size:.68rem; }
+  .selector,.sales-feature { display:grid; grid-template-columns:1fr 1fr; gap:1rem clamp(2rem,7vw,7rem); align-items:center; padding-block:clamp(3rem,5vw,5rem); }
+  .selector h2,.sales-feature h2,.range h2 { font-size:clamp(2.15rem,3.7vw,3.75rem); margin:.75rem 0 1rem; }
+  .selector-copy>p:not(.kicker),.sales-feature p:not(.kicker),.range-intro { color:#46534a; line-height:1.65; max-width:65ch; }
+  .choice-list { margin-top:1.2rem; display:grid; }
+  .choice-list a { display:grid; grid-template-columns:3rem 1fr auto; gap:.7rem; align-items:center; padding:.72rem .9rem; border-bottom:1px solid #cdd4c7; font-weight:650; }
+  .choice-list b { font:700 .98rem monospace; }
+  .choice-list .selected { background:#223f31; color:white; }
+  .choice-list .selected b { color:#dcf59e; }
+  .specimen { border:1px solid #cbd4c7; background:#fff; }
+  .specimen-photo { position:relative; display:grid; place-items:center; height:clamp(215px,20vw,315px); background:radial-gradient(ellipse at 45% 38%,#7b9088,#465e57); overflow:hidden; }
+  .specimen-photo span { position:absolute; right:6%; bottom:-.16em; line-height:1; color:#ffffff1a; font-size:clamp(9rem,18vw,18rem); font-weight:800; }
+  .specimen-photo img { position:absolute; inset:0; margin:auto; max-width:calc(100% - 2rem); max-height:calc(100% - 2rem); width:auto; height:auto; object-fit:contain; filter:drop-shadow(9px 10px 7px #1e2c191c); }
+  [data-model="Dc"] .specimen-photo img { clip-path:inset(29% 9% 15% 41%); transform:scale(1.8) translate(-16%, -8%); }
+  .specimen figcaption { padding:1.3rem 1.5rem; }
+  .specimen figcaption h3 { margin:.4rem 0; font-size:1.7rem; }
+  .specimen figcaption p { line-height:1.5; color:var(--muted); }
+  .source-line { grid-column:1/-1; font-size:.82rem; color:#475749; }
+  .source-line a,.reading a { text-decoration:underline; text-underline-offset:3px; }
+  .range .section-heading { margin-bottom:0; }
+  .range-intro { margin-bottom:1.6rem; max-width:86ch; }
+  .sales-feature { align-items:start; }
+  .sales-feature dl { margin:1.2rem 0; }
+  .sales-feature dl div { display:grid; grid-template-columns:8.4rem 1fr; gap:.8rem; padding:.7rem 0; border-top:1px solid #c9d1c3; line-height:1.45; }
+  .sales-feature dt { font-weight:750; }
+  .sales-feature dd { margin:0; }
+  .sales-feature .text-link { padding-top:0; }
+  .reading { background:#213e31; color:white; }
+  .reading .wrap { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-block:1.7rem; }
+  .reading p { font-size:clamp(1.1rem,2vw,1.6rem); font-weight:650; }
+  .reading a { color:#d3f476; }
+  @media(max-width:760px) {
+    .cover-copy { width:100%; }
+    .cover-photo { width:100%; height:54%; object-position:50% 36%; }
+    .cover-shade { background:linear-gradient(0deg,#102c22 0%,#102c22 44%,#102c22ed 58%,#102c2244); }
+    .cover-inner { padding:clamp(7rem,27vw,13rem) 0 2rem; min-height:0; }
+    .cover h1 { font-size:clamp(3rem,10.8vw,5rem); }
+    .image-credit { top:.5rem; bottom:auto; font-size:.58rem; }
+    .selector,.sales-feature { grid-template-columns:1fr; }
+    .reading .wrap { flex-wrap:wrap; }
+  }
+
+  .service-band { margin:clamp(.8rem,2vw,1.8rem); padding:clamp(3rem,6vw,6rem) 0; border-radius:.75rem; background:radial-gradient(ellipse at top right,#e0ede9,transparent 55%),#eef3f2; }
+  .service-heading { text-align:center; }
+  .service-heading .kicker { justify-content:center; }
+  .service-band h2 { font-size:clamp(2rem,3.8vw,3.75rem); margin:1rem auto clamp(1.6rem,4vw,3rem); max-width:20ch; }
+  .service-band h2 em { color:#17645c; font-style:normal; }
+  .service-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2vw,1.8rem); }
+  .service-options a { display:flex; flex-direction:column; align-items:start; padding:clamp(1.25rem,2.6vw,2.35rem); background:white; border:1px solid #dce7e2; border-radius:.7rem; }
+  .service-options h3 { font-size:clamp(1.25rem,1.65vw,1.55rem); line-height:1.2; letter-spacing:-.025em; }
+  .service-options p { line-height:1.6; margin:.8rem 0 1.3rem; color:#48564c; }
+  .service-action { margin-top:auto; color:#17645c; font-weight:750; }
+  .service-options a:is(:hover,:focus-visible) .service-action { text-decoration:underline; text-underline-offset:.2em; }
+  .service-icon { display:grid; place-items:center; width:64px; height:64px; margin-bottom:1.3rem; border-radius:18px 18px 18px 5px; background:#e5f3ee; color:#17645c; }
+  .service-icon svg { width:42px; height:42px; }
+  @media(prefers-reduced-motion:no-preference) {
+    .service-options a:is(:hover,:focus-visible) .service-icon svg { animation:service-icon-nudge .48s ease-out; }
+    @keyframes service-icon-nudge {
+      35% { transform:translateY(-5px) rotate(-8deg); }
+      70% { transform:translateY(-2px) rotate(4deg); }
+    }
+  }
+  .consult-photo { position:relative; margin-bottom:1.5rem; }
+  .consult-photo img { width:100%; aspect-ratio:2.1; object-fit:cover; object-position:left 56%; border-radius:22px 2px; }
+  .consult-photo figcaption { position:absolute; bottom:.7rem; left:.7rem; background:#143c38; color:white; padding:.4rem .7rem; font-size:.78rem; }
+  .cover-link { border:1px solid #b0c9ba; color:white; border-radius:8px; padding:.85rem 1rem; text-decoration:none; background:#183c35bf; }
+  @media(max-width:760px) {
+    .cover-copy { text-align:center; }
+    .cover .slide-picks,.cover .image-credit { display:none; }
+    .cover-lede { max-width:38ch; margin-inline:auto; }
+    .cover .actions { justify-content:center; }
+    .cover-inner { padding-block:5rem 3.8rem; }
+    .cover-photo { height:100%; }
+    .cover-shade { background:linear-gradient(135deg,#0e2825e8,#0e2825a8 54%,#0e2825ed); }
+    .service-options { grid-template-columns:1fr; }
+  }
+
+  .cover-photo[hidden], .slide-picks[hidden], .gallery-controls[hidden] { display:none; }
+  .slide-picks { display:flex; flex-direction:column; gap:.4rem; position:absolute; right:0; top:50%; transform:translateY(-50%); }
+  .slide-picks button,.gallery-controls button { border:1px solid #8fa598; border-radius:5px; min-height:44px; padding:.5rem .85rem; font-weight:700; cursor:pointer; }
+  .slide-picks button { color:white; background:#142d25eb; }
+  .slide-picks button[aria-pressed=true] { background:var(--lime); color:#162b20; }
+  .range { background:#193831; color:#fafbf5; }
+  .range .kicker,.range-intro { color:#dbe9da; }
+  .range .line-card { color:#1a3027; }
+  .panel-gallery { padding-block:3rem 4rem; }
+  .panel-gallery h2 { margin:.8rem 0 1.4rem; }
+  .facts { display:flex; flex-wrap:wrap; gap:1rem 2rem; padding:1rem 0; border-top:1px solid #c9d1c3; }
+  .facts b { color:#226448; font-size:1.6rem; margin-right:.3rem; }
+  .gallery-strip { display:flex; overflow:auto; gap:1rem; scroll-snap-type:x mandatory; }
+  .gallery-strip figure { flex:0 0 42%; scroll-snap-align:start; background:#eff2ed; }
+  .gallery-strip img { width:100%; height:clamp(180px,23vw,310px); object-fit:contain; }
+  .gallery-strip figcaption { padding:1rem; }
+  .gallery-controls { display:flex; gap:.6rem; justify-content:end; margin-top:.8rem; }
+  .gallery-controls button { color:#193831; background:#fafbf5; }
+  .gallery-controls button:disabled { opacity:.46; cursor:default; }
+  @media(min-width:761px) and (max-width:1024px) {
+    .service-options,.line-grid { grid-template-columns:repeat(4,1fr); }
+    .service-options>a,.line-card { grid-column:span 2; }
+    .service-options>a:last-child,.line-card:last-child { grid-column:2/span 2; }
+  }
+  @media(max-width:760px) {
+    .cover-inner { flex-direction:column; gap:1.2rem; }
+    .slide-picks { position:static; flex-direction:row; transform:none; }
+    .gallery-strip figure { flex-basis:82%; }
+  }
+
+  .service-options a { box-shadow:0 10px 30px #1938310d; }
+  .consult-photo { padding:0 .8rem .8rem 0; }
+  .consult-photo::after { content:''; position:absolute; pointer-events:none; inset:auto 0 0 auto; width:28%; height:45%; border-right:2px solid #17837d; border-bottom:2px solid #17837d; }
+  .consult-photo figcaption { bottom:1.5rem; }
+  .cover-link:hover { background:#244537; }
+  .slide-picks { flex-wrap:wrap; justify-content:center; }
+  .range .line-card { height:100%; }
+  .range .line-img { background:#e5e9e1; }
+  .range .line-img img { object-fit:contain; }
+  .range .line-card:first-child .line-img img { object-fit:cover; }
+  .gallery-strip figcaption p { margin-top:.4rem; line-height:1.55; color:var(--muted); }
+
+  @media(max-width:520px) {
+    .cover-inner { min-height:clamp(33rem,77svh,40rem); justify-content:center; padding:2.75rem 0; }
+    .cover h1 { font-size:clamp(2.55rem,10.5vw,3.25rem); }
+    .cover-lede { max-width:34ch; margin-inline:auto; }
+    .cover .actions { display:grid; justify-items:stretch; width:min(100%,16rem); gap:.7rem; margin-inline:auto; }
+    .cover .actions .btn { min-height:52px; }
+
+    .service-band { margin-inline:0; border-radius:0; }
+  }
+
+  .specimen { overflow:hidden; border-radius:2.5rem .65rem 2.5rem .65rem; box-shadow:12px 12px 0 #dceae2; }
+  .range { border-radius:clamp(1.3rem,4vw,4rem) 0; }
+  .range .section-heading { justify-content:center; text-align:center; }
+  .range .kicker { justify-content:center; }
+  .range-intro { margin-inline:auto; text-align:center; }
+  .range .line-card { display:flex; flex-direction:column-reverse; justify-content:space-between; border-radius:.65rem; }
+  .facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; padding:clamp(1.5rem,4vw,3.5rem) 0 0; border:0; }
+  .facts a { display:block; padding:1.15rem; background:#eaf1ee; border-radius:1rem .25rem; }
+  .facts b { display:block; font-size:2rem; }
+  .sales-feature .consult-photo img { aspect-ratio:1.65; object-fit:contain; background:#e9f0eb; }
+  .panel-gallery .gallery-strip { padding-inline:max(1rem,calc((100% - 1280px)/2)); scroll-padding-inline:max(1rem,calc((100% - 1280px)/2)); }
+  .gallery-strip figure { flex-basis:clamp(17rem,32vw,32rem); border-radius:.65rem; overflow:hidden; }
+  .reading { background:#edf3ef; color:#18211b; }
+  .reading h2 { font-size:clamp(1.7rem,3vw,2.5rem); margin:.45rem 0; }
+  .reading p:not(.kicker) { font-size:1rem; font-weight:400; }
+  .reading .btn { color:white; text-decoration:none; }
+  @media(max-width:760px) {
+    .range .line-card { display:grid; grid-template-columns:1fr; }
+    .range .line-img { aspect-ratio:1.75; }
+    .facts { gap:.4rem; }
+    .facts a { padding:.65rem .4rem; font-size:.8rem; }
+    .gallery-strip figure { flex-basis:82%; }
+  }
+</style>

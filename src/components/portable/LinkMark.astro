@@ -1,0 +1,21 @@
+---
+import type { MarkProps } from 'astro-portabletext/types';
+
+type LinkDef = { _type: 'link'; href: string };
+
+export type Props = MarkProps<LinkDef>;
+
+const { node } = Astro.props;
+const href = node.markDef?.href ?? '#';
+const isExternal = href.startsWith('http');
+const isOffice = /^(?:https?:)?\/\/(?:[^/]+\.)?simetriputra\.co\.id(?=[:/?#]|$)/i.test(href.trim());
+const isWa = href.includes('wa.me');
+---
+
+{isOffice ? <slot /> : <a href={href}
+  class:list={[{ 'prose-cta-link': isWa }]}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+>
+  <slot />
+</a>}

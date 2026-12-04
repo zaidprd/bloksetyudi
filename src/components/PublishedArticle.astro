@@ -1,0 +1,58 @@
+---
+import CatalogLayout from '../layouts/CatalogLayout.astro';
+import ArticleSidebar from './ArticleSidebar.astro';
+import type { PublishedArticle } from '../data/published';
+import { bloksetImage } from '../data/catalog';
+import '../styles/product-guide.css';
+
+const { article } = Astro.props as { article: PublishedArticle };
+const image = article.cover || bloksetImage;
+const canonical = new URL('/' + article.slug, Astro.site ?? Astro.url);
+const publishedDate = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'Asia/Jakarta' }).format(new Date(article.publishedAt));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  mainEntityOfPage: canonical.href,
+  headline: article.title,
+  description: article.description,
+  image: new URL(image, canonical).href,
+  datePublished: article.publishedAt,
+  dateModified: article.updatedAt ?? article.publishedAt,
+  ...(article.author && { author: { '@type': 'Person', name: article.author } }),
+  publisher: { '@type': 'Organization', name: 'Simetri BlokSeT Panel' },
+};
+const headings = [...article.html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, label]) => ({
+  id,
+  label: label.replace(/<[^>]+>/g, ''),
+}));
+---
+<CatalogLayout title={article.title} description={article.description} image={image} type="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\u005cu003c')} />
+  <section class="catalog-intro">
+    <div class="wrap">
+      <p class="catalog-path"><a href="/">Beranda</a> / <a href="/artikel">Artikel</a></p>
+      <h1>{article.title}</h1>
+      <p>{article.author && <span>{article.author} · </span>}<time datetime={article.publishedAt}>{publishedDate}</time></p>
+    </div>
+  </section>
+  <div class="wrap section guide-grid">
+    <article class="guide-body published-body">
+      {article.cover && <img class="published-cover" src={article.cover} alt={article.coverAlt} />}
+      {headings.length > 1 && <nav class="toc article-toc" aria-label="Daftar isi">
+        <h2>Daftar isi</h2>
+        <ol>{headings.map(item => <li><a href={'#' + item.id} set:html={item.label} /></li>)}</ol>
+      </nav>}
+      <div class="published-content" set:html={article.html} />
+    </article>
+    <ArticleSidebar />
+  </div>
+</CatalogLayout>
+<style>
+  .published-cover { max-height:480px; width:auto; margin:0 auto 1.3rem; border-radius:.8rem; }
+  .published-content { margin-top:1.4rem; }
+  .published-content :global(h2) { margin-top:1.9rem; scroll-margin-top:1rem; }
+  .published-content :global(h3) { margin-top:1.2rem; }
+  .published-content :global(table) { display:block; overflow-x:auto; border-collapse:collapse; margin:1rem 0; }
+  .published-content :global(th), .published-content :global(td) { border:1px solid var(--line); padding:.6rem; text-align:left; }
+  .published-content :global(img) { max-height:480px; object-fit:contain; }
+</style>

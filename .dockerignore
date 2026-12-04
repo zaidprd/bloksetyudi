@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+.vite-build
+.git
+.env
+.env.*
+data
+src/published
+public/uploads/articles
+*.zip

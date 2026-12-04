@@ -1,0 +1,153 @@
+---
+import '@fontsource-variable/dm-sans';
+import '../styles/catalog.css';
+import { bloksetImage, whatsapp } from '../data/catalog';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: "website" | "article";
+}
+const { title, description, image = bloksetImage, type = "website" } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site ?? Astro.url);
+const nav = [
+  { text: 'Beranda', url: '/' },
+  { text: 'BlokSeT', url: '/panel-blokset' },
+  { text: 'Matrix', url: '/panel-matrix' },
+  { text: 'Panel Lokal', url: '/panel-lokal' },
+  { text: 'Tentang Yudhi', url: '/about' },
+  { text: 'Artikel', url: '/artikel' },
+];
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.ico" />
+    <slot name="head" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Simetri BlokSeT Panel" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={new URL(image, canonical).href} />
+  </head>
+  <body id="awal">
+    <a class="skip" href="#konten">Lewati ke konten</a>
+    <header class:list={['site-header', canonical.pathname === '/' && 'header-over-hero']}>
+      <div class="identity-band">
+        <div class="wrap navigation identity-row">
+          <a href="/" class="brand" aria-label="Simetri BlokSeT Panel, beranda">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>SIMETRI<small>BLOKSET PANEL</small></span>
+          </a>
+          <div class="contact-details">
+            <a class="contact-detail" href="tel:+6281213351911">
+              <span class="contact-icon" aria-hidden="true">☎</span>
+              <span><small>Telepon sales</small><strong>+62 812-1335-1911</strong></span>
+            </a>
+            <a class="contact-detail" href="/about">
+              <span class="contact-icon" aria-hidden="true">◎</span>
+              <span><small>Kontak proyek</small><strong>Tri Yudhi · Jakarta</strong></span>
+            </a>
+          </div>
+          <button type="button" class="menu-toggle" aria-label="Buka menu utama" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="hamburger" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="wrap section-nav">
+        <nav id="site-nav" aria-label="Navigasi utama">
+          {nav.map(item => <a href={item.url} aria-current={canonical.pathname === item.url ? 'page' : undefined}>{item.text}</a>)}
+          <a class="btn nav-contact" href={whatsapp()}>Konsultasi via WhatsApp</a>
+        </nav>
+      </div>
+    </header>
+    <dialog id="mobile-navigation" class="mobile-drawer" aria-label="Menu utama">
+      <div class="drawer-head">
+        <a href="/" class="brand" aria-label="Simetri BlokSeT Panel, beranda">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>SIMETRI<small>BLOKSET PANEL</small></span>
+        </a>
+        <form method="dialog"><button type="submit" class="drawer-close" aria-label="Tutup menu" autofocus>×</button></form>
+      </div>
+      <nav class="drawer-links" aria-label="Navigasi mobile">
+        {nav.map(item => <a href={item.url} aria-current={canonical.pathname === item.url ? 'page' : undefined}>{item.text}</a>)}
+      </nav>
+      <div class="drawer-contact">
+        <a class="btn btn-dark" href={whatsapp()}>Konsultasi via WhatsApp</a>
+        <a href="tel:+6281213351911">+62 812-1335-1911</a>
+      </div>
+    </dialog>
+    <main id="konten"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-cta">
+          <h2>Sudah punya spesifikasi proyek?</h2>
+          <a class="btn btn-lime" href={whatsapp()}>Diskusikan dengan Yudhi</a>
+        </div>
+        <div class="footer-info">
+          <div>
+            <a class="brand" href="/" aria-label="Simetri BlokSeT Panel, beranda"><span>SIMETRI<small>BLOKSET PANEL</small></span></a>
+            <p>Konsultasi panel listrik untuk distribusi daya dan kendali motor.</p>
+          </div>
+          <nav aria-label="Katalog di footer">
+            <h3>Katalog panel</h3>
+            <a href="/panel-blokset">BlokSeT</a>
+            <a href="/panel-matrix">Matrix</a>
+            <a href="/panel-lokal">Panel lokal</a>
+          </nav>
+          <div>
+            <h3>Kontak proyek</h3>
+            <a href="/about">Tri Yudhi · Jakarta</a>
+            <a href="tel:+6281213351911">+62 812-1335-1911</a>
+          </div>
+        </div>
+        <div class="footer-end">Simetri BlokSeT Panel</div>
+      </div>
+    </footer>
+    <a class="back-top" hidden href="#awal" aria-label="Kembali ke atas">↑</a>
+    <script>
+      const topLink = document.querySelector<HTMLElement>('.back-top');
+      const updateTop = () => { if (topLink) topLink.hidden = window.scrollY < 450; };
+      window.addEventListener('scroll', updateTop, { passive: true });
+      updateTop();
+      const button = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const drawer = document.querySelector<HTMLDialogElement>('#mobile-navigation');
+      if (button && drawer && typeof drawer.showModal === 'function') {
+        const desktop = matchMedia('(min-width: 951px)');
+        const sync = () => button.setAttribute('aria-expanded', String(drawer.open));
+        const closeMenu = () => {
+          if (drawer.open) drawer.close();
+          sync();
+        };
+
+        button.addEventListener('click', () => {
+          if (!desktop.matches && !drawer.open) drawer.showModal();
+          sync();
+        });
+        drawer.addEventListener('close', sync);
+        drawer.addEventListener('click', event => {
+          if (event.target instanceof Element && event.target.closest('a')) {
+            closeMenu();
+          } else if (event.target === drawer) {
+            const rect = drawer.getBoundingClientRect();
+            if (event.clientX < rect.left || event.clientX > rect.right ||
+                event.clientY < rect.top || event.clientY > rect.bottom) closeMenu();
+          }
+        });
+        desktop.addEventListener('change', event => {
+          if (event.matches) closeMenu();
+        });
+        window.addEventListener('pagehide', closeMenu);
+        window.addEventListener('pageshow', closeMenu);
+        document.documentElement.classList.add('has-menu');
+      }
+    </script>
+  </body>
+</html>
