@@ -52,7 +52,7 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - Situs dan editor artikel berjalan lokal. Build dan alur terbit, edit, dan tarik artikel sudah diuji di Chrome.
 - `compose.oracle.yaml` menyiapkan satu layanan Simetri. Port situs `4321` dan editor `4322` terikat ke localhost di host. Artikel dan unggahan produksi saat ini disimpan di volume `./data:/data`.
 - Oracle Database belum dibuat. Aplikasi masih memakai JSON, dan belum ada skema SQL, driver Oracle, atau login admin berbasis akun.
-- Server yang akan dipakai juga menjalankan Hermes Agent dan n8n. Port, jaringan, proxy, dan kapasitas host belum diperiksa.
+- VM juga menjalankan Hermes Gateway, n8n, dan Caddy. Hasil pengecekan port dan prosedur uji terpisah dicatat di bawah.
 
 ### Urutan pekerjaan
 
@@ -66,3 +66,46 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 ### Melanjutkan dari komputer lain
 
 Di klon baru, jalankan `npm ci` lalu `npm run dev` dari root repo. Buka `http://localhost:4321/` untuk situs dan `http://localhost:4321/admin` untuk editor lokal. Jika repo sudah diklon sebelumnya, jalankan `git pull --ff-only` lebih dulu. Pekerjaan berikutnya adalah inventaris host, lalu memilih dan menyiapkan database uji. Integrasi Hermes atau workflow n8n dapat direncanakan setelah alur admin Oracle teruji.
+
+### Uji deploy Simetri tanpa mengganggu layanan yang ada
+
+Inventaris awal VM pada 5 Desember 2026
+
+| Layanan | Kondisi saat dicek |
+| --- | --- |
+| Hermes Gateway | `hermes-gateway.service` aktif. Unit backup sedang idle saat dicek. |
+| n8n dan Caddy | Container `n8n-n8n-1` dan `n8n-caddy-1` berjalan di proyek Compose `n8n` (`/opt/n8n/compose.yaml`). Caddy memakai port publik `80` dan `443`. |
+| Simetri | Port `4321` dan `4322` kosong saat dicek. Image `simetri-simetri:latest` berhasil dibangun pada commit `1612fef`. Container Simetri belum dikonfirmasi berjalan. |
+
+Dari `~/bloksetyudi` di VM, lakukan perintah satu per satu. Ulangi cek port sebelum menyalakan container. Jika port sudah digunakan layanan lain, pilih port host yang kosong untuk Simetri.
+
+```bash
+git pull --ff-only
+sudo ss -lntp '( sport = :4321 or sport = :4322 )'
+sudo docker compose -p simetri -f compose.oracle.yaml config --quiet
+sudo docker compose -p simetri -f compose.oracle.yaml build
+```
+
+Untuk penyiapan pertama, periksa UID/GID pengguna image. Image Node standar memakai `1000:1000`. Buat direktori data khusus Simetri hanya jika belum ada. Bila direktori sudah ada, periksa kepemilikan dan cadangannya sebelum mengubah izin.
+
+```bash
+sudo docker run --rm --entrypoint id simetri-simetri:latest
+if [ ! -e ./data ]; then sudo install -d -m 0750 -o 1000 -g 1000 ./data; fi
+sudo docker compose -p simetri -f compose.oracle.yaml up -d --no-deps simetri
+sudo docker compose -p simetri -f compose.oracle.yaml ps
+sudo docker compose -p simetri -f compose.oracle.yaml logs --tail 40 simetri
+```
+
+Cek situs, editor, dan batas akses admin dari VM. Harapkan status `200`, `200`, lalu `404`.
+
+```bash
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:4321/
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:4322/admin
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:4321/admin
+sudo docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+systemctl --user is-active hermes-gateway.service
+```
+
+Buka admin dari komputer operator lewat SSH tunnel ke port `4322`, misalnya dengan `ssh -N -L 14322:127.0.0.1:4322 opc@HOST_ORACLE`. Gunakan konfigurasi SSH operator dan buka `http://127.0.0.1:14322/admin`. Simpan kredensial secara lokal.
+
+Selama uji ini, gunakan nama proyek Compose `simetri` dan pertahankan kedua port di localhost. Biarkan konfigurasi Caddy dan proyek `n8n` seperti saat inventaris. Jika perlu menghentikan uji, jalankan `sudo docker compose -p simetri -f compose.oracle.yaml stop simetri`. Penempatan Oracle Database dan migrasi JSON dikerjakan pada tahap terpisah.
