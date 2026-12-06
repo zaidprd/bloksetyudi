@@ -31,6 +31,8 @@
 .cover-field button { border:1px solid #17645c; border-radius:.55rem; padding:.4rem .75rem; }
 
 .manage-articles { margin-top:1rem; }
+.article-list-scroll { max-height:16rem; overflow-y:auto; padding-inline:.2rem; }
+.article-pagination { margin-top:.65rem; }
 .manage-articles ul { list-style:none; padding:0; }
 .manage-articles li { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; margin:.6rem 0; }
 .manage-articles li button { text-align:left; padding:.45rem .7rem; border:1px solid #17645c; border-radius:.5rem; }

@@ -28,6 +28,7 @@ const example = [
 
 type Metadata = { title: string; description: string; slug: string; author: string; cover: string; coverAlt: string };
 type ArticleSummary = { slug: string; title: string; publishedAt: string; updatedAt?: string; unpublishedAt?: string };
+const articlesPerPage = 5;
 type ManagedArticle = Metadata & ArticleSummary & { html: string };
 type Draft = Partial<Metadata> & { blocks: PartialBlock[]; editing?: ArticleSummary; scheduleAt?: string };
 
@@ -92,6 +93,11 @@ export default function ArticleEditor() {
   const [publishedUrl, setPublishedUrl] = useState('');
   const [editing, setEditing] = useState<ArticleSummary | undefined>(draft?.editing);
   const [articles, setArticles] = useState<ArticleSummary[]>([]);
+  const [articlePage, setArticlePage] = useState(1);
+  const pageCount = Math.max(1, Math.ceil(articles.length / articlesPerPage));
+  const visiblePage = Math.min(articlePage, pageCount);
+  const firstArticle = (visiblePage - 1) * articlesPerPage;
+  const visibleArticles = articles.slice(firstArticle, firstArticle + articlesPerPage);
   const [scheduleAt, setScheduleAt] = useState(draft?.scheduleAt ?? '');
   const scheduled = isScheduled(editing);
   const canSchedule = !editing || scheduled || Boolean(editing.unpublishedAt);
@@ -315,10 +321,17 @@ export default function ArticleEditor() {
       </header>
             <section className="editor-card manage-articles" aria-label="Kelola artikel lokal">
         <div className="editor-toolbar"><h2>Kelola artikel lokal</h2><button type="button" className="secondary" onClick={resetEditor} disabled={publishing}>Draf baru</button></div>
-        {articles.length ? <ul>{articles.map(item => <li key={item.slug}>
+        {articles.length ? <div className="article-list-scroll" key={visiblePage} tabIndex={0} role="region" aria-label="Daftar artikel">
+          <ul>{visibleArticles.map(item => <li key={item.slug}>
           <button type="button" className="secondary" disabled={publishing} onClick={() => openArticle(item)}>{item.title}</button>
           <span>{isScheduled(item) ? 'Terjadwal · ' + scheduleLabel.format(new Date(item.publishedAt)) + ' WIB' : item.unpublishedAt ? 'Belum tayang' : 'Terbit'}</span>
-        </li>)}</ul> : <p>Artikel yang diterbitkan dari admin akan tampil di sini.</p>}
+          </li>)}</ul>
+        </div> : <p>Artikel yang disimpan di server akan tampil di sini.</p>}
+        {pageCount > 1 && <nav className="article-pagination editor-actions" aria-label="Halaman daftar artikel">
+          <button type="button" className="secondary" disabled={visiblePage === 1} onClick={() => setArticlePage(visiblePage - 1)}>Sebelumnya</button>
+          <span role="status">Halaman {visiblePage} dari {pageCount} · {articles.length} artikel</span>
+          <button type="button" className="secondary" disabled={visiblePage === pageCount} onClick={() => setArticlePage(visiblePage + 1)}>Berikutnya</button>
+        </nav>}
         {canSchedule && <div className="editor-actions">
           <label className="title-label">Waktu terbit (WIB)<input type="datetime-local" value={scheduleAt} onChange={event => setScheduleAt(event.target.value)} /></label>
           <button type="button" onClick={() => publish(true)} disabled={publishing}>{scheduled ? 'Simpan jadwal' : 'Jadwalkan terbit'}</button>

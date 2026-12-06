@@ -1,11 +1,13 @@
 import { createServer } from 'node:http';
+import { createHash, randomUUID } from 'node:crypto';
 import { constants } from 'node:fs';
-import { copyFile, mkdir } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rename, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import sirv from 'sirv';
 import { handler } from './dist/server/entry.mjs';
 import { createArticleHandler } from './src/lib/local-publishing.mjs';
 import { editorialArticleSlugs } from './src/data/editorial-articles.mjs';
+import { editorialDraftBaselines } from './src/data/editorial-draft-baselines.mjs';
 
 const root = process.cwd();
 const dataDirectory = resolve(process.env.SIMETRI_DATA_DIR || './data');
@@ -18,10 +20,24 @@ await Promise.all([mkdir(directory, { recursive: true }), mkdir(mediaDirectory, 
 const initialArticles = ['panel-listrik', 'perbedaan-lvmdp-mdp-sdp', ...editorialArticleSlugs];
 for (const slug of initialArticles) {
   const filename = slug + '.json';
+  const seed = join(root, 'src', 'published', filename);
+  const destination = join(directory, filename);
   try {
-    await copyFile(join(root, 'src', 'published', filename), join(directory, filename), constants.COPYFILE_EXCL);
+    await copyFile(seed, destination, constants.COPYFILE_EXCL);
   } catch (error) {
     if (error.code !== 'EEXIST') throw error;
+    const baseline = editorialDraftBaselines[slug];
+    if (!baseline) continue;
+    const existing = (await readFile(destination, 'utf8')).replace(/\r\n/g, '\n');
+    // Only replace the unchanged first draft. Keep admin edits and publication state.
+    if (createHash('sha256').update(existing).digest('hex') !== baseline) continue;
+    const pending = destination + '.' + randomUUID() + '.tmp';
+    try {
+      await copyFile(seed, pending, constants.COPYFILE_EXCL);
+      await rename(pending, destination);
+    } finally {
+      await rm(pending, { force: true });
+    }
   }
 }
 
