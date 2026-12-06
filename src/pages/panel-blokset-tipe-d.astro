@@ -1,7 +1,5 @@
 ---
-import CatalogLayout from '../layouts/CatalogLayout.astro';
-import ArticleSidebar from '../components/ArticleSidebar.astro';
-import '../styles/product-guide.css';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { typeImage, schneiderLink, whatsapp } from '../data/catalog';
 
 const title = 'Panel BlokSeT Tipe D untuk LVMDP: Fungsi dan Data Penawaran';
@@ -25,17 +23,8 @@ const article = {
   publisher: { '@type': 'Organization', name: 'Simetri BlokSeT Panel' },
 };
 ---
-<CatalogLayout title={title} description={description} type="article" image={photo}>
+<ArticleLayout title={title} description={description} image={photo} breadcrumb="Tipe D" kicker="Panduan panel distribusi daya">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(article)} />
-  <section class="catalog-intro">
-    <div class="wrap">
-      <p class="catalog-path"><a href="/">Beranda</a> / <a href="/artikel">Artikel</a> / Tipe D</p>
-      <p class="kicker">Panduan panel distribusi daya</p>
-      <h1>{title}</h1>
-    </div>
-  </section>
-  <div class="wrap section guide-grid">
-    <article class="guide-body">
       <p><strong>Panel BlokSeT tipe D dapat digunakan untuk fungsi LVMDP ketika spesifikasi proyek meminta distribusi utama tegangan rendah dengan sistem BlokSeT.</strong> Panel menerima daya melalui jalur masuk dan membaginya melalui feeder ke panel berikutnya atau ke beban.</p>
           <p>Untuk meminta penawaran, mulai dari diagram satu garis, daftar feeder, dan ruang pemasangan.</p>
       <p>Panduan ini untuk kontraktor, konsultan, dan tim pengadaan yang sedang menyiapkan paket pembelian. Bila dokumen proyek menyebut kendali motor atau kapasitor bank, bandingkan fungsi tersebut di <a href="/apa-itu-panel-blokset#tipe">panduan lima tipe panel BlokSeT</a>.</p>
@@ -122,7 +111,4 @@ const article = {
           <p>Bila Anda masih membandingkan beberapa tipe, kembali ke <a href="/apa-itu-panel-blokset">panduan utama panel BlokSeT</a> untuk melihat fungsi D, Dc, Mf, Mw, dan Ms dalam satu halaman.</p>
         <div class="actions"><a class="btn btn-dark" href={whatsapp('BlokSeT tipe D')}>Bahas tipe D dengan Yudhi</a><a class="btn btn-light" href="/panel-blokset#tipe-d">Lihat kartu produk tipe D</a></div>
       </section>
-    </article>
-    <ArticleSidebar />
-  </div>
-</CatalogLayout>
+</ArticleLayout>

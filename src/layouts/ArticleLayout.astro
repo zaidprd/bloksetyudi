@@ -1,0 +1,30 @@
+---
+import CatalogLayout from './CatalogLayout.astro';
+import ArticleSidebar from '../components/ArticleSidebar.astro';
+import '../styles/product-guide.css';
+import '../styles/article-visuals.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  breadcrumb?: string;
+  kicker?: string;
+}
+const { title, description, image, breadcrumb, kicker } = Astro.props;
+---
+<CatalogLayout title={title} description={description} image={image} type="article">
+  <Fragment slot="head"><slot name="head" /></Fragment>
+  <section class="catalog-intro">
+    <div class="wrap">
+      <p class="catalog-path"><a href="/">Beranda</a> / <a href="/artikel">Artikel</a>{breadcrumb && <> / {breadcrumb}</>}</p>
+      {kicker && <p class="kicker">{kicker}</p>}
+      <h1>{title}</h1>
+      <slot name="meta" />
+    </div>
+  </section>
+  <div class="wrap section guide-grid">
+    <article class="guide-body simetri-article-media"><slot /></article>
+    <ArticleSidebar />
+  </div>
+</CatalogLayout>

@@ -1,3 +1,5 @@
+import ArticleFrame from './ArticleFrame';
+import ArticleSpotlight from './ArticleSpotlight';
 import { useEffect, useState } from 'react';
 import { parseDocument } from 'yaml';
 import type { PartialBlock } from '@blocknote/core';
@@ -6,6 +8,7 @@ import { BlockNoteView } from '@blocknote/mantine';
 import '@blocknote/mantine/style.css';
 import '@blocknote/core/fonts/inter.css';
 import '../styles/article-editor.css';
+import { bloksetImage } from '../data/catalog';
 
 const storageKey = 'simetri:article-prototype:v1';
 
@@ -341,7 +344,7 @@ export default function ArticleEditor() {
             <button type="button" className="secondary" aria-pressed={preview} onClick={() => setPreview(!preview)}>{preview ? 'Kembali mengedit' : 'Pratinjau'}</button>
           </div>
           {preview
-            ? <><h3 className="draft-title">{metadata.title.trim() || 'Artikel tanpa judul'}</h3>{metadata.cover && <img className="draft-cover" src={metadata.cover} alt={metadata.coverAlt} />}</>
+            ? <ArticleFrame title={metadata.title.trim() || 'Artikel tanpa judul'} image={metadata.cover || bloksetImage} alt={metadata.coverAlt} />
             : <>
                 <label className="title-label">Judul artikel<input value={metadata.title} onChange={event => setMetadata({ ...metadata, title: event.target.value })} placeholder="Judul artikel" /></label>
                 <label className="title-label">Deskripsi pencarian<textarea rows={2} value={metadata.description} onChange={event => setMetadata({ ...metadata, description: event.target.value })} /></label>
@@ -360,7 +363,8 @@ export default function ArticleEditor() {
           </details>
           {!preview && <p className="image-help">Untuk menambah foto, ketik /image di isi artikel dan pilih Upload. Maksimal 1 MB per foto.</p>}
           {imageStatus && <p role="alert">{imageStatus}</p>}
-          <div className="block-editor"><BlockNoteView editor={editor} editable={!preview} theme="light" /></div>
+          {preview && <ArticleSpotlight slug={metadata.slug} />}
+          <div className={preview ? 'block-editor simetri-article-media' : 'block-editor'}><BlockNoteView editor={editor} editable={!preview} theme="light" /></div>
         </section>
       </div>
     </main>

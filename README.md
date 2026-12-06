@@ -211,3 +211,11 @@ Jika perlu menjeda deploy otomatis, gunakan
 `sudo systemctl disable --now simetri-auto-deploy.timer`. Ini menghentikan
 jadwal tanpa menghentikan situs. URL admin yang dilindungi dan jaringan
 `simetri_proxy` harus sudah berfungsi sebelum timer diaktifkan.
+
+### Standar editorial artikel Simetri
+
+- Gunakan [Apa Itu Panel BlokSeT?](https://simetribloksetpanel.com/apa-itu-panel-blokset) sebagai rujukan utama untuk topik BlokSeT. Tautkan ke beranda, halaman produk, dan artikel terkait saat tujuan tautannya membantu pembaca. Pakai teks tautan yang menjelaskan tujuan.
+- Tentukan satu pertanyaan utama per artikel. Cek daftar artikel yang sudah ada sebelum menyusun draf. Jika dua topik menjawab pertanyaan pembaca yang sama, perbarui atau gabungkan ke satu artikel.
+- Tulis ulang dari fakta yang diperiksa dan contoh yang dibuat untuk pembaca Simetri. Hindari menyalin paragraf, susunan artikel, atau ilustrasi dari referensi. Gunakan dokumentasi resmi Schneider Electric untuk klaim produk dan Wikipedia untuk pengantar istilah bila relevan. Jangan menautkan website pesaing atau website kantor di isi artikel.
+- Gunakan satu gagasan per paragraf. Target sekitar 1.500 kata berlaku untuk panduan yang memang membutuhkan penjelasan mendalam. Foto kabinet asli digunakan untuk identifikasi produk. Beri keterangan pada ilustrasi buatan dan jangan sajikan ilustrasi sebagai bukti spesifikasi.
+- Gunakan layout artikel Tipe D. Thumbnail memakai frame Simetri, judul singkat dan foto. Tambahkan foto atau ilustrasi isi dengan keterangan, dan gunakan tabel serta kotak sorotan jika memudahkan pembaca mengambil keputusan. Pakai Pratinjau di admin untuk mengecek tampilan sebelum menjadwalkan.

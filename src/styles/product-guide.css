@@ -1,4 +1,4 @@
-.guide-grid { display:grid; grid-template-columns:minmax(0,65ch); justify-content:center; gap:clamp(1.5rem,5vw,3rem); }
+.guide-grid { display:grid; grid-template-columns:minmax(0,68ch) minmax(205px,275px); justify-content:center; align-items:start; gap:clamp(1.5rem,5vw,3rem); }
 .guide-body { min-width:0; text-align:start; }
   .guide-body p,.guide-body li { line-height:1.7; }
   .guide-body p + p { margin-top:1.15em; }
@@ -8,6 +8,8 @@
   .guide-body ul,.guide-body ol { padding-left:1.3rem; }
   .guide-body a:not(.btn) { color:#17645c; text-decoration:underline; text-underline-offset:.18em; }
   .guide-body .toc { margin-top:1.3rem; padding:1.15rem; border:1px solid var(--line); background:white; border-radius:.7rem; }
-  .guide-body figure { display:grid; justify-items:center; background:white; padding:1rem; margin-top:1rem; border:1px solid var(--line); border-radius:.7rem; }
-  .guide-body figure img { width:auto; height:auto; max-height:360px; }
+  .guide-body figure:where(:not(.simetri-frame)) { display:grid; justify-items:center; background:white; padding:1rem; margin-top:1rem; border:1px solid var(--line); border-radius:.7rem; }
+  .guide-body figure:where(:not(.simetri-frame)) img { width:auto; height:auto; max-height:360px; }
   .guide-body figcaption { font-size:.9rem; color:var(--muted); }
+.guide-body > .simetri-frame { margin-top:1.5rem; }
+@media(max-width:760px) { .guide-grid { grid-template-columns:minmax(0,68ch); } }

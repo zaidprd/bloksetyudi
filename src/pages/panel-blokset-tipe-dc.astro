@@ -1,8 +1,6 @@
 ---
-import CatalogLayout from '../layouts/CatalogLayout.astro';
-import ArticleSidebar from '../components/ArticleSidebar.astro';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
 import { typeImage, whatsapp } from '../data/catalog';
-import '../styles/product-guide.css';
 
 const title = 'Panel BlokSeT Tipe Dc: Fungsi Kapasitor Bank dan Data Penawaran';
 const description = 'Kenali fungsi BlokSeT tipe Dc untuk koreksi faktor daya, perbedaan kW dan kvar, serta data beban dan harmonisa yang perlu disiapkan sebelum meminta penawaran kapasitor bank.';
@@ -25,17 +23,8 @@ const article = {
   publisher: { '@type': 'Organization', name: 'Simetri BlokSeT Panel' },
 };
 ---
-<CatalogLayout title={title} description={description} image={photo} type="article">
+<ArticleLayout title={title} description={description} image={photo} breadcrumb="Tipe Dc" kicker="Koreksi faktor daya">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(article)} />
-  <section class="catalog-intro">
-    <div class="wrap">
-      <p class="catalog-path"><a href="/">Beranda</a> / <a href="/artikel">Artikel</a> / Tipe Dc</p>
-      <p class="kicker">Koreksi faktor daya</p>
-      <h1>{title}</h1>
-    </div>
-  </section>
-  <div class="wrap section guide-grid">
-    <article class="guide-body">
       <p><strong>BlokSeT tipe Dc adalah panel kapasitor bank untuk kompensasi daya reaktif dan koreksi faktor daya pada instalasi tegangan rendah.</strong> Kebutuhannya ditentukan dari pola beban, faktor daya yang diukur, target proyek, dan kondisi kualitas daya. Ukuran pemutus utama LVMDP hanya memberi sebagian konteks.</p>
           <p>Untuk membahas kapasitas dalam kvar, tim proyek perlu data operasi atau hasil kajian perencana.</p>
       <p>Panduan ini membantu pembaca yang menemukan istilah “capacitor bank” dalam spesifikasi, perlu meminta data ke tim teknik, atau sedang membandingkan penawaran. Untuk melihat posisi Dc di antara tipe distribusi dan kendali motor, buka <a href="/apa-itu-panel-blokset#tipe">panduan utama lima tipe BlokSeT</a>.</p>
@@ -121,7 +110,4 @@ const article = {
           <p>Simpan jawaban bersama revisi penawaran agar asumsi awal dapat dibedakan dari konfigurasi yang akhirnya disetujui. Bila masih ada perbedaan antara dua penawaran, minta penjelasan tertulis untuk butir yang belum setara sebelum menetapkan pilihan.</p>
         <div class="actions"><a class="btn btn-dark" href={whatsapp('BlokSeT tipe Dc')}>Bahas kapasitor bank dengan Yudhi</a><a class="btn btn-light" href="/apa-itu-panel-blokset#tipe">Bandingkan tipe BlokSeT</a></div>
       </section>
-    </article>
-    <ArticleSidebar />
-  </div>
-</CatalogLayout>
+</ArticleLayout>

@@ -34,6 +34,16 @@ function officeLink(href) {
   } catch { return true; }
 }
 
+// Keep editorial links on this site or on reference domains.
+function allowedArticleLink(href) {
+  try {
+    const url = new URL(href, 'https://simetribloksetpanel.com');
+    if (!['https:', 'http:'].includes(url.protocol)) return false;
+    const allowedDomains = ['simetribloksetpanel.com', 'se.com', 'wikipedia.org', 'esdm.go.id'];
+    return allowedDomains.some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain));
+  } catch { return false; }
+}
+
 export function createArticleHandler({ root, directory, mediaDirectory, logger = console }) {
   const pending = new Set();
   let scheduling = false;
@@ -165,7 +175,7 @@ export function createArticleHandler({ root, directory, mediaDirectory, logger =
         allowedSchemes: ['https', 'http', 'mailto', 'tel'],
         allowProtocolRelative: false,
         transformTags: {
-          a: (tagName, attribs) => officeLink(attribs.href) ? { tagName: 'span', attribs: {} } : { tagName, attribs },
+          a: (tagName, attribs) => !allowedArticleLink(attribs.href) ? { tagName: 'span', attribs: {} } : { tagName, attribs },
           img: (tagName, attribs) => ({ tagName, attribs: { src: imageUrl(attribs.src), alt: attribs.alt ?? '', loading: 'lazy' } }),
           h1: () => ({ tagName: 'h2', attribs: { id: 'bagian-' + (headings.push(null)) } }),
           h2: () => ({ tagName: 'h2', attribs: { id: 'bagian-' + (headings.push(null)) } }),

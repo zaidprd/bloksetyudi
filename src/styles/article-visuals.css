@@ -1,0 +1,116 @@
+.simetri-frame {
+  container-type: inline-size;
+  margin: 0;
+  color: #fff;
+  font-family: "DM Sans Variable", system-ui, sans-serif;
+}
+.simetri-frame-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  min-height: 56.25cqw;
+  overflow: hidden;
+  border-radius: .85rem;
+  background: #153a33;
+  border: 1px solid #2f5a4d;
+}
+.simetri-frame-text {
+  display: grid;
+  align-content: center;
+  gap: 3cqw;
+  padding: 5cqw 4cqw;
+  background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+  background-size: 5cqw 5cqw;
+}
+.simetri-frame-signature {
+  color: #d3f476;
+  font-size: clamp(.66rem, 2.7cqw, .9rem);
+  font-weight: 850;
+  text-transform: uppercase;
+  line-height: 1.3;
+  letter-spacing: .09em;
+}
+.simetri-frame-signature::before {
+  content: '';
+  display: block;
+  width: 1.35em;
+  height: .75em;
+  margin-bottom: .5em;
+  transform: skew(-19deg);
+  background: repeating-linear-gradient(90deg, #d3f476 0 22%, transparent 22% 38%);
+}
+.simetri-frame-signature span { display: block; }
+.simetri-frame-title {
+  font-size: clamp(1rem, 5.6cqw, 2.9rem);
+  font-weight: 820;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.simetri-frame-photo {
+  display: grid;
+  align-items: stretch;
+  min-width: 0;
+  margin: 3cqw 3cqw 3cqw 0;
+  border-left: 3px solid #c8ee70;
+  border-radius: .3rem;
+  background: #f0f3ec;
+}
+.simetri-frame-photo img {
+  width: 100%;
+  height: 100%;
+  max-height: 45cqw;
+  align-self: center;
+  object-fit: contain;
+}
+.simetri-spotlight {
+  margin: 1.6rem 0;
+  padding: 1rem 1.25rem;
+  border-inline-start: 5px solid #82a838;
+  border-radius: .65rem;
+  background: #eaf2e3;
+  color: #17362d;
+}
+.simetri-spotlight strong { display: block; font-size: 1.12rem; }
+.simetri-spotlight p { margin: .45rem 0 .65rem; }
+.simetri-spotlight a { color: #135249; text-decoration: underline; font-weight: 750; }
+.simetri-article-media figure:has(img),
+.simetri-article-media .bn-file-and-caption-wrapper:has(img) {
+  padding: .9rem;
+  margin: 1.3rem 0;
+  border: 1px solid #cbd8cd;
+  border-top: 5px solid #17645c;
+  border-radius: .7rem;
+  background: #fff;
+}
+.simetri-article-media figure:has(img)::before,
+.simetri-article-media .bn-file-and-caption-wrapper:has(img)::before {
+  content: 'SIMETRI BLOKSET PANEL';
+  display: block;
+  justify-self: start;
+  margin-bottom: .6rem;
+  color: #17645c;
+  font-size: .69rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+.simetri-article-media :is(figcaption, .bn-file-caption) {
+  margin-top: .6rem;
+  color: #365b50;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+.simetri-article-media table,
+.simetri-article-media .bn-table-content table {
+  border: 1px solid #cbd8cd;
+  background: #fff;
+  color: #17362d;
+  font-size: .95rem;
+}
+.simetri-article-media table :is(th, td) { border-color: #cbd8cd; padding: .65rem .8rem; }
+.simetri-article-media table thead th,
+.simetri-article-media table:not(:has(thead)) tr:first-child :is(th, td) { background: #17645c; color: #fff; }
+.simetri-article-media table thead th a,
+.simetri-article-media table:not(:has(thead)) tr:first-child :is(th, td) a { color: #fff; }
+.simetri-article-media table tbody tr:nth-child(even) td { background: #f0f5ee; }
+.simetri-article-media blockquote { border-inline-start: 4px solid #82a838; background: #eaf2e3; padding: .75rem 1rem; }
