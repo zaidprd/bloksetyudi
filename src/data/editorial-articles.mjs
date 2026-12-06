@@ -1,12 +1,12 @@
 export const approvedEditorialSlugs = [
   'checklist-penawaran-panel-blokset',
+];
+
+export const suspendedEditorialSlugs = [
   'blokset-mf-vs-mw-mcc',
   'form-3b-vs-4b-panel-blokset',
   'icw-panel-icu-pemutus',
   'checklist-fat-panel-blokset',
-];
-
-export const suspendedEditorialSlugs = [
   'sld-ga-wiring-diagram-panel',
   'verifikasi-desain-rutin-iec-61439',
   'selektivitas-cascading-pemutus-panel',

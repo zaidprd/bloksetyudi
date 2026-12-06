@@ -8,7 +8,6 @@ import { handler } from './dist/server/entry.mjs';
 import { createArticleHandler } from './src/lib/local-publishing.mjs';
 import { approvedEditorialSlugs, editorialArticleSlugs, suspendedEditorialSlugs } from './src/data/editorial-articles.mjs';
 import { editorialDraftBaselines } from './src/data/editorial-draft-baselines.mjs';
-import { reviewedDraftBaselines } from './src/data/editorial-reviewed-baselines.mjs';
 
 const root = process.cwd();
 const dataDirectory = resolve(process.env.SIMETRI_DATA_DIR || './data');
@@ -64,7 +63,7 @@ async function saveEditorialArticle(filename, article) {
   }
 }
 
-const editorialHoldMarker = join(dataDirectory, '.editorial-hold-december-batch');
+const editorialHoldMarker = join(dataDirectory, '.editorial-hold-december-length-review');
 const holdApplied = await readFile(editorialHoldMarker, 'utf8').catch(error => {
   if (error.code !== 'ENOENT') throw error;
   return '';
@@ -80,6 +79,22 @@ if (!holdApplied) {
   await writeFile(editorialHoldMarker, updatedAt + '\n');
 }
 
+// Replace the prior checklist text only when it still matches the seeded content.
+const checklistSlug = approvedEditorialSlugs[0];
+const checklistFilename = checklistSlug + '.json';
+const checklist = byFilename.get(checklistFilename);
+const checklistSeed = (await readFile(join(root, 'src', 'published', checklistFilename), 'utf8')).replace(/\r\n/g, '\n');
+if (checklist) {
+  const { publishedAt, updatedAt: previousUpdate, unpublishedAt, ...content } = checklist.article;
+  const fingerprint = createHash('sha256').update(JSON.stringify(content)).digest('hex');
+  if (fingerprint === '1d69d68f4283020ecd5f99b16d7cd75c9ac2de1bf9580968ac6e5dd8a613782c') {
+    const { html } = JSON.parse(checklistSeed);
+    checklist.article = { ...checklist.article, html, updatedAt };
+    checklist.raw = checklistSeed;
+    await saveEditorialArticle(checklistFilename, checklist.article);
+  }
+}
+
 const occupiedDays = new Set(savedArticles.flatMap(([, { article }]) =>
   !article.unpublishedAt && Number.isFinite(Date.parse(article.publishedAt))
     ? [publicationDay.format(new Date(article.publishedAt))]
@@ -89,7 +104,7 @@ for (const slug of approvedEditorialSlugs) {
   const filename = slug + '.json';
   const saved = byFilename.get(filename);
   if (!saved?.article.unpublishedAt) continue;
-  const reviewed = reviewedDraftBaselines[slug];
+  const reviewed = createHash('sha256').update(checklistSeed).digest('hex');
   if (createHash('sha256').update(saved.raw).digest('hex') !== reviewed) continue;
   while (slot <= now || occupiedDays.has(publicationDay.format(new Date(slot)))) slot += 86_400_000;
 
