@@ -1,5 +1,6 @@
 services:
   simetri:
+    image: ${SIMETRI_IMAGE:-simetri-simetri}
     networks:
       default: {}
       simetri_proxy:

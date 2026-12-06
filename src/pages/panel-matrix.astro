@@ -1,36 +1,141 @@
 ---
 import CatalogLayout from '../layouts/CatalogLayout.astro';
-import { matrixImages, whatsapp } from '../data/catalog';
+import { matrixImages, products, whatsapp } from '../data/catalog';
 
-const descriptions = [
-  'Kabinet berdiri di lantai. Periksa luas area, jalur membawa kabinet, dan ruang kerja untuk pemeliharaan.',
-  'Kabinet dipasang di dinding. Periksa bidang pemasangan, posisi kabel, dan ruang untuk membuka pintu.',
+const mainImage = '/img/Panel-matrix-simetri.webp';
+const preparation: Record<string, string> = {
+  lvmdp: 'Siapkan diagram satu garis, data incoming, daftar feeder, dan kebutuhan bus coupler bila ada.',
+  distribusi: 'Siapkan daftar jalur keluar, arus tiap feeder, serta lokasi panel dan subpanel.',
+  'genset-pkg': 'Siapkan jumlah dan kapasitas genset, sumber yang akan disinkronkan, serta urutan operasi.',
+  'kapasitor-bank': 'Siapkan profil beban, target faktor daya, dan data harmonisa bila tersedia.',
+};
+
+const ratings = [
+  ['Tegangan kerja', 'Hingga 690 V AC, 50/60 Hz', 'Hingga 690 V AC, 50/60 Hz'],
+  ['Busbar utama', 'Hingga 7.000 A (horizontal)', 'Hingga 250 A'],
+  ['Busbar distribusi', 'Hingga 4.000 A (vertikal)', 'Tidak dicantumkan'],
+  ['Icw busbar utama', 'Hingga 100 kA rms selama 1 detik (Ipk maks. 220 kA)', 'Hingga 50 kA rms selama 1 detik'],
+  ['Icw busbar distribusi', 'Hingga 85 kA rms selama 1 detik (Ipk maks. 187 kA)', 'Hingga 50 kA rms selama 1 detik'],
+  ['PCC (incoming dan feeder)', 'Hingga 6.300 A', 'Hingga 250 A'],
+  ['MCC', 'Hingga 250 kW pada 400 V', 'Star-delta atau DOL hingga 55 kW'],
+  ['VSD', 'Hingga 160 kW', 'Tidak dicantumkan'],
+  ['Koreksi faktor daya', 'Hingga 6 × 90 kVAr', 'Tidak dicantumkan'],
+  ['Proteksi enclosure', 'Hingga IP54', 'Hingga IP54'],
+  ['Akses dan masuk kabel', 'Depan/belakang, kabel dari atas/bawah', 'Kabel dari atas/bawah'],
+  ['Pemisahan internal', 'Hingga Form 4b, tipe tetap', 'Tidak dicantumkan'],
+  ['Acuan IEC pada datasheet', 'IEC 61439', 'IEC 60439'],
+];
+const wallSizes = [
+  [300, 400, 150], [600, 500, 250], [700, 500, 250], [800, 600, 250],
+  [900, 700, 250], [1000, 700, 250], [1100, 700, 250], [1200, 800, 250],
+];
+const standingSizes = [
+  ['1.800', '600, 700, 800', '700 atau 800', 'MCCB hingga 1.600 A'],
+  ['2.000', '500, 600, 700, 800, 900, 1.000, 1.200', '1.000 atau 1.200', 'ACB hingga 6.300 A, MCC fixed, kapasitor bank'],
 ];
 ---
-<CatalogLayout title="Panel Matrix Simetri | Floor-standing & Wall-mounted" description="Bandingkan kabinet Panel Matrix floor-standing dan wall-mounted sesuai fungsi panel, ruang pemasangan, dan akses kabel." image={matrixImages[0].image}>
+
+<CatalogLayout title="Panel Matrix Simetri | LVMDP, Distribusi, PKG & Kapasitor Bank" description="Panel Matrix tegangan rendah dari Simetri. Lihat aplikasi LVMDP, panel distribusi, genset PKG, dan kapasitor bank serta spesifikasi floor-standing dan wall-mounted." image={mainImage}>
   <section class="catalog-intro">
     <div class="wrap">
-      <p class="catalog-path"><a href="/">Beranda</a> / Matrix</p>
-      <p class="kicker">Kabinet panel tegangan rendah</p>
+      <p class="catalog-path"><a href="/">Beranda</a> / Panel Matrix</p>
+      <p class="kicker">Panel tegangan rendah</p>
       <h1>Panel Matrix Simetri</h1>
-      <p>Pilih kabinet berdiri atau kabinet dinding sesuai fungsi panel, ruang yang tersedia, dan akses kabel proyek Anda.</p>
-      <div class="actions"><a class="btn btn-lime" href={whatsapp('Matrix')}>Konsultasi Panel Matrix</a></div>
+      <p>Sistem panel modular untuk distribusi daya, kendali motor, dan kompensasi daya reaktif. Pilih kabinet floor-standing atau wall-mounted sesuai fungsi, rating, dan ruang pemasangan proyek.</p>
+      <div class="actions"><a class="btn btn-lime" href={whatsapp('Matrix')}>Konsultasi Panel Matrix</a><a class="btn btn-outline" href="#spesifikasi">Lihat spesifikasi</a></div>
     </div>
   </section>
-  <section class="wrap section">
-    <h2>Dua bentuk kabinet Matrix</h2>
+
+  <section class="wrap section" aria-labelledby="varian-matrix">
+    <div class="matrix-overview">
+      <div>
+        <h2 id="varian-matrix">Floor-standing dan wall-mounted</h2>
+        <p>Perakitan modular Matrix menyediakan dua bentuk kabinet. Panel berdiri cocok dipertimbangkan untuk distribusi utama, MCC, dan kapasitor bank. Panel dinding dapat digunakan untuk distribusi cabang atau kendali motor jika kebutuhan proyek sesuai ratingnya.</p>
+      </div>
+      <img src={mainImage} width="1920" height="1280" loading="lazy" alt="Rangkaian tiga kabinet Panel Matrix Simetri dengan kompartemen distribusi dan kendali" />
+    </div>
     <div class="catalog-cards">
-      {matrixImages.map(({name, image}, index) => <article class="catalog-card">
-        <img src={image} loading="lazy" alt={`Kabinet Panel Matrix ${name}`} />
-        <div class="card-body"><h3>{name}</h3><p>{descriptions[index]}</p><a class="text-link" href={whatsapp(`Matrix ${name}`)}>Bahas Matrix {name}</a></div>
+      {matrixImages.map(({name, image, alt}, index) => <article class:list={['catalog-card', 'matrix-cabinet', index === 1 && 'matrix-wall']}>
+        <img src={image} loading="lazy" alt={alt} />
+        <div class="card-body">
+          <h3>{name}</h3>
+          <p>{index === 0 ? 'Kabinet berdiri dengan busbar utama hingga 7.000 A dan PCC incoming atau feeder hingga 6.300 A.' : 'Kabinet dinding dengan busbar utama hingga 250 A dan pilihan masuk kabel dari atas atau bawah.'}</p>
+        </div>
       </article>)}
     </div>
   </section>
+
+  <section class="catalog-support" id="aplikasi">
+    <div class="wrap section">
+      <h2>Aplikasi Panel Matrix</h2>
+      <div class="catalog-cards">
+        {products.map(item => <article class:list={['catalog-card', 'matrix-cabinet', item.id === 'distribusi' && 'matrix-wall']} id={item.id}>
+          <img src={item.photo.image} loading="lazy" alt={item.photo.alt} />
+          <div class="card-body">
+            <h3>{item.name}</h3>
+            <p>{item.text}</p>
+            <p>{preparation[item.id]}</p>
+            <a class="text-link" href={whatsapp(`Matrix untuk ${item.name}`)}>Bahas {item.name}</a>
+          </div>
+        </article>)}
+      </div>
+      <p class="source-line">Untuk Panel Genset PKG, konfigurasi sinkronisasi dan rating ditentukan berdasarkan data proyek. Brosur Matrix tidak mencantumkan rating khusus PKG.</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="spesifikasi">
+    <h2>Spesifikasi teknis Matrix</h2>
+    <p>Angka berikut mengikuti datasheet brosur Matrix 2025. Cocokkan batas rating, arus gangguan, jenis pemutus, dan tingkat proteksi dengan konfigurasi yang ditawarkan.</p>
+    <div class="matrix-table" tabindex="0" role="region" aria-label="Perbandingan spesifikasi Matrix">
+      <table>
+        <thead><tr><th scope="col">Parameter</th><th scope="col">Floor-standing</th><th scope="col">Wall-mounted</th></tr></thead>
+        <tbody>{ratings.map(([label, standing, wall]) => <tr>
+          <th scope="row">{label}</th>
+          <td>{standing}</td>
+          <td>{wall}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+
+    <h3>Ukuran floor-standing</h3>
+    <p>Ukuran dalam milimeter. Kedua varian memakai plinth 100 mm.</p>
+    <div class="matrix-table" tabindex="0" role="region" aria-label="Ukuran Matrix floor-standing">
+      <table>
+        <thead><tr><th scope="col">Tinggi</th><th scope="col">Pilihan lebar</th><th scope="col">Kedalaman</th><th scope="col">Unit fungsional</th></tr></thead>
+        <tbody>{standingSizes.map(([height, width, depth, unit]) => <tr><th scope="row">{height}</th><td>{width}</td><td>{depth}</td><td>{unit}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <h3>Ukuran wall-mounted</h3>
+    <p>Ukuran dalam milimeter sesuai kombinasi yang tercantum di brosur.</p>
+    <div class="matrix-table" tabindex="0" role="region" aria-label="Ukuran Matrix wall-mounted">
+      <table>
+        <thead><tr><th scope="col">Tinggi</th><th scope="col">Lebar</th><th scope="col">Kedalaman</th></tr></thead>
+        <tbody>{wallSizes.map(([height, width, depth]) => <tr><th scope="row">{height}</th><td>{width}</td><td>{depth}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="source-line">Spesifikasi dan foto kabinet mengacu pada Brosur Matrix Technical Design, Agustus 2025. Foto menunjukkan bentuk kabinet Matrix. Konfigurasi tiap aplikasi mengikuti kebutuhan proyek.</p>
+  </section>
+
   <section class="catalog-support">
     <div class="wrap section">
-      <h2>Siapkan informasi ruang panel</h2>
-      <p>Kirim fungsi panel dan ukuran ruang yang tersedia. Jika ada, sertakan gambar tata letak, posisi masuk kabel, serta diagram satu garis agar pilihan kabinet bisa dibahas sesuai proyek.</p>
-      <a class="text-link" href="/panel-lokal">Lihat juga pilihan panel lokal</a>
+      <h2>Siapkan data untuk penawaran Matrix</h2>
+      <p>Kirim diagram satu garis, daftar beban, ukuran ruang, arah masuk kabel, dan spesifikasi konsultan. Jika dokumen proyek mewajibkan sistem BlokSeT, cocokkan dengan tipe yang diminta.</p>
+      <div class="actions"><a class="btn btn-dark" href={whatsapp('Matrix')}>Kirim kebutuhan ke Yudhi</a><a class="text-link" href="/panel-blokset">Lihat tipe BlokSeT</a></div>
     </div>
   </section>
 </CatalogLayout>
+
+<style>
+  .matrix-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; }
+  .matrix-cabinet img { aspect-ratio: 3 / 2; height: auto; background: #fff; }
+  .matrix-wall img { object-fit: cover; }
+  .matrix-overview img { width: 100%; height: auto; border-radius: 1rem; }
+  .matrix-table { overflow-x: auto; margin: 1rem 0 2rem; border: 1px solid #d6dfd7; border-radius: .8rem; }
+  table { width: 100%; min-width: 28rem; border-collapse: collapse; background: #fff; text-align: left; }
+  th, td { padding: .75rem; border-bottom: 1px solid #e3e9e3; }
+  thead th { background: #edf2ed; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  #aplikasi article { scroll-margin-top: 7rem; }
+  @media (max-width: 650px) { .matrix-overview { grid-template-columns: 1fr; } }
+</style>

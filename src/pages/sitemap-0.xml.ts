@@ -3,7 +3,7 @@ import { readPublishedArticles } from '../data/published';
 
 export const prerender = false;
 const staticPaths = ['/', '/about', '/artikel', '/apa-itu-panel-blokset', '/panel-blokset',
-  '/panel-blokset-tipe-d', '/panel-blokset-tipe-dc', '/panel-lokal', '/panel-matrix'];
+  '/panel-blokset-tipe-d', '/panel-blokset-tipe-dc', '/panel-matrix'];
 
 export const GET: APIRoute = async ({ site, url }) => {
   const base = site ?? url;

@@ -1,13 +1,13 @@
-export const products = [
-  { id: 'lvmdp', name: 'Panel LVMDP', image: '/img/Panel-LVMDP-Simetri.webp', text: 'Distribusi utama tegangan rendah.' },
-  { id: 'distribusi', name: 'Panel Distribusi', image: '/img/panel_listrik_distribusi_simetri.webp', text: 'Distribusi dan proteksi untuk beban dan subpanel.' },
-  { id: 'genset-pkg', name: 'Panel Genset PKG', image: '/img/panel-kontrol-genset-simetri.webp', text: 'Kendali dan sinkronisasi genset.' },
-  { id: 'kapasitor-bank', name: 'Kapasitor Bank', image: '/img/panel_listrik_simetri_kapasitor.webp', text: 'Kompensasi daya reaktif dan perbaikan faktor daya.' },
-];
+const matrixFloor = { name: 'Floor-standing', image: '/img/matrix-floor-standing-simetri.png', alt: 'Kabinet Matrix floor-standing Simetri' };
+const matrixWall = { name: 'Wall-mounted', image: '/img/matrix-wall-mounted.webp', alt: 'Kabinet Matrix wall-mounted Simetri' };
 
-export const matrixImages = [
-  { name: 'Floor-standing', image: '/img/matrix-floor-standing.webp' },
-  { name: 'Wall-mounted', image: '/img/matrix-wall-mounted.webp' },
+export const matrixImages = [matrixFloor, matrixWall];
+
+export const products = [
+  { id: 'lvmdp', name: 'Panel LVMDP', photo: matrixFloor, text: 'Distribusi utama tegangan rendah.' },
+  { id: 'distribusi', name: 'Panel Distribusi', photo: matrixWall, text: 'Distribusi dan proteksi untuk beban dan subpanel.' },
+  { id: 'genset-pkg', name: 'Panel Genset PKG', photo: matrixFloor, text: 'Kendali dan sinkronisasi genset.' },
+  { id: 'kapasitor-bank', name: 'Kapasitor Bank', photo: matrixFloor, text: 'Kompensasi daya reaktif dan perbaikan faktor daya.' },
 ];
 
 export const bloksetImage = '/img/blokset-konstruksi.webp';

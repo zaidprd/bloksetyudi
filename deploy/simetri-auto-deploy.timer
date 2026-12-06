@@ -1,0 +1,10 @@
+[Unit]
+Description=Cek commit baru Simetri setiap lima menit
+
+[Timer]
+OnActiveSec=30s
+OnUnitInactiveSec=5min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

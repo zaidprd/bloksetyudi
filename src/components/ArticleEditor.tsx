@@ -306,7 +306,7 @@ export default function ArticleEditor() {
         <section className="editor-card markdown-card" aria-labelledby="markdown-label">
           <h2 id="markdown-label">Impor Markdown</h2>
           <label htmlFor="source-markdown">Tempel tulisan dari AI</label>
-          <textarea id="source-markdown" rows={12} value={markdown} onChange={event => setMarkdown(event.target.value)} placeholder="Tempel heading, isi, tabel, dan tautan di sini." />
+          <textarea id="source-markdown" rows={12} value={markdown} onChange={event => setMarkdown(event.target.value)} placeholder="Tempel heading, isi, tabel, dan tautan. Gunakan satu gagasan dan 2–3 kalimat per paragraf." />
           <div className="editor-actions">
             <button type="button" onClick={() => importMarkdown()} disabled={!markdown.trim() || importing}>Impor ke editor</button>
             <button type="button" className="secondary" onClick={() => importMarkdown(true)} disabled={!markdown.trim() || importing}>Ganti isi draf</button>

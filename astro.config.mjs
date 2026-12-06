@@ -8,7 +8,7 @@ import localPublishing from './src/lib/local-publishing.mjs';
 
 export default defineConfig({
   site: 'https://simetribloksetpanel.com',
-  redirects: { '/artikel/panel-blokset': '/apa-itu-panel-blokset', '/panel-standar-lokal': '/panel-lokal' },
+  redirects: { '/artikel/panel-blokset': '/apa-itu-panel-blokset' },
 
   adapter: node({ mode: 'middleware' }),
   integrations: [react()],

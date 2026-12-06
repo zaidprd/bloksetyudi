@@ -1,5 +1,6 @@
 ---
 import CatalogLayout from '../layouts/CatalogLayout.astro';
+import '../styles/product-guide.css';
 import ArticleSidebar from '../components/ArticleSidebar.astro';
 import { bloksetImage, schneiderLink, typeImage, whatsapp } from '../data/catalog';
 
@@ -35,9 +36,10 @@ const sections = [
     </div>
   </header>
   <div class="reading-zone">
-    <div class="wrap article-layout">
-      <article class="article-body">
-        <p><strong>Panel BlokSeT adalah sistem panel listrik tegangan rendah dari Schneider Electric untuk distribusi daya dan kendali motor.</strong> BlokSeT tipe D digunakan untuk distribusi daya, tipe Dc untuk kompensasi daya reaktif, dan tipe Mf, Mw, serta Ms untuk kebutuhan kendali motor yang berbeda. Pemilihan tipe dimulai dari fungsi pada diagram satu garis, spesifikasi konsultan, dan kebutuhan pemeliharaan proyek.</p>
+    <div class="wrap guide-grid">
+      <article class="guide-body article-body">
+        <p><strong>Panel BlokSeT adalah sistem panel listrik tegangan rendah dari Schneider Electric untuk distribusi daya dan kendali motor.</strong> BlokSeT tipe D digunakan untuk distribusi daya, tipe Dc untuk kompensasi daya reaktif, dan tipe Mf, Mw, serta Ms untuk kebutuhan kendali motor yang berbeda.</p>
+          <p>Pemilihan tipe dimulai dari fungsi pada diagram satu garis, spesifikasi konsultan, dan kebutuhan pemeliharaan proyek.</p>
         <p>Panduan ini membantu kontraktor, konsultan, dan tim pengadaan memahami pilihan sebelum meminta penawaran. Jika Anda sudah mengetahui kode yang diminta, buka <a href="/panel-blokset">halaman produk BlokSeT Simetri</a> untuk melihat foto dan detail tiap tipe.</p>
         <nav class="toc article-toc" aria-labelledby="toc-title">
           <h2 id="toc-title">Daftar isi</h2>
@@ -46,16 +48,21 @@ const sections = [
 
         <section class="article-section" id="fungsi" tabindex="-1">
           <h2>Apa itu panel BlokSeT dan apa fungsinya?</h2>
-          <p>Dalam sistem kelistrikan gedung atau pabrik, panel distribusi menerima suplai dan membaginya ke jalur keluar yang disebut feeder. Setiap feeder bisa mengarah ke subpanel atau ke bagian instalasi yang dilayaninya. Panel kendali motor mengatur cara motor dijalankan, dihentikan, atau dikendalikan sesuai kebutuhan proses. Satu proyek bisa membutuhkan kedua fungsi tersebut sekaligus, tetapi diagram dan daftar beban menentukan bagaimana fungsi itu dibagi antarpanel.</p>
-          <p>Schneider Electric mendeskripsikan BlokSeT sebagai switchboard distribusi dan kendali motor dengan kapasitas hingga 6.300 A pada rangkaian produknya. Angka tersebut adalah batas yang dipublikasikan untuk keluarga sistem, sehingga rating panel yang ditawarkan tetap harus dibaca pada dokumen konfigurasi proyek. Kapasitas yang dipilih juga perlu dibaca bersama persyaratan hubung singkat dan kondisi pemasangan. Rujuk <a href={schneiderLink}>informasi produk BlokSeT Schneider Electric</a> saat mencocokkan spesifikasi.</p>
-          <p>Dalam pembahasan pengadaan, kata kabinet biasanya merujuk pada fisik atau konstruksi panel. Isi dan susunan internalnya bergantung pada fungsi. Foto panel dapat membantu Anda mengenali bentuk kabinet dan letak kompartemen. Untuk memeriksa jumlah feeder, tipe pemutus, dan terminal kabel, gunakan daftar peralatan serta gambar penawaran karena rincian tersebut tidak selalu terlihat dari luar.</p>
+          <p>Dalam sistem kelistrikan gedung atau pabrik, panel distribusi menerima suplai dan membaginya ke jalur keluar yang disebut feeder. Setiap feeder bisa mengarah ke subpanel atau ke bagian instalasi yang dilayaninya. Panel kendali motor mengatur cara motor dijalankan, dihentikan, atau dikendalikan sesuai kebutuhan proses.</p>
+          <p>Satu proyek bisa membutuhkan kedua fungsi tersebut sekaligus, tetapi diagram dan daftar beban menentukan bagaimana fungsi itu dibagi antarpanel.</p>
+          <p>Schneider Electric mendeskripsikan BlokSeT sebagai switchboard distribusi dan kendali motor dengan kapasitas hingga 6.300 A pada rangkaian produknya. Angka tersebut adalah batas yang dipublikasikan untuk keluarga sistem, sehingga rating panel yang ditawarkan tetap harus dibaca pada dokumen konfigurasi proyek.</p>
+          <p>Kapasitas yang dipilih juga perlu dibaca bersama persyaratan hubung singkat dan kondisi pemasangan. Rujuk <a href={schneiderLink}>informasi produk BlokSeT Schneider Electric</a> saat mencocokkan spesifikasi.</p>
+          <p>Dalam pembahasan pengadaan, kata kabinet biasanya merujuk pada fisik atau konstruksi panel. Isi dan susunan internalnya bergantung pada fungsi. Foto panel dapat membantu Anda mengenali bentuk kabinet dan letak kompartemen.</p>
+          <p>Untuk memeriksa jumlah feeder, tipe pemutus, dan terminal kabel, gunakan daftar peralatan serta gambar penawaran karena rincian tersebut tidak selalu terlihat dari luar.</p>
           <figure><img src={typeImage('D')} width="700" height="1050" loading="lazy" alt="Kabinet panel distribusi BlokSeT tipe D dengan pintu terbuka" /><figcaption>BlokSeT tipe D dengan pintu terbuka. Foto PT Simetri Putra Perkasa.</figcaption></figure>
         </section>
 
         <section class="article-section" id="lvmdp" tabindex="-1">
           <h2>Perbedaan BlokSeT, LVMDP, dan MCC</h2>
-          <p>LVMDP atau <em>Low Voltage Main Distribution Panel</em> adalah fungsi distribusi utama tegangan rendah. BlokSeT adalah sistem switchboard yang dapat dipilih untuk mengerjakan fungsi itu jika memenuhi spesifikasi. MCC atau <em>Motor Control Center</em> adalah panel yang mengelompokkan rangkaian kendali motor. Karena itu satu daftar peralatan bisa memuat LVMDP BlokSeT tipe D dan MCC BlokSeT tipe lain untuk kebutuhan yang berbeda.</p>
-          <p>Misalnya dokumen tender hanya menulis “LVMDP” tanpa menyebut sistem kabinet. Untuk menentukan pilihan, periksa kriteria teknis yang diminta, lalu tanyakan apakah sistem tertentu wajib digunakan atau pilihan setara dapat diajukan. Bila spesifikasi menetapkan BlokSeT, konfirmasi tipe dan susunan yang diminta. Jika masih terbuka, <a href="/panel-lokal">katalog panel lokal</a> bisa menjadi bahan pembanding awal berdasarkan fungsi, lingkup, dan persyaratan proyek.</p>
+          <p>LVMDP atau <em>Low Voltage Main Distribution Panel</em> adalah fungsi distribusi utama tegangan rendah. BlokSeT adalah sistem switchboard yang dapat dipilih untuk mengerjakan fungsi itu jika memenuhi spesifikasi. MCC atau <em>Motor Control Center</em> adalah panel yang mengelompokkan rangkaian kendali motor.</p>
+          <p>Karena itu satu daftar peralatan bisa memuat LVMDP BlokSeT tipe D dan MCC BlokSeT tipe lain untuk kebutuhan yang berbeda.</p>
+          <p>Misalnya dokumen tender hanya menulis “LVMDP” tanpa menyebut sistem kabinet. Untuk menentukan pilihan, periksa kriteria teknis yang diminta, lalu tanyakan apakah sistem tertentu wajib digunakan atau pilihan setara dapat diajukan. Bila spesifikasi menetapkan BlokSeT, konfirmasi tipe dan susunan yang diminta.</p>
+          <p>Jika masih terbuka, <a href="/panel-matrix">katalog Panel Matrix</a> bisa menjadi bahan pembanding awal berdasarkan fungsi, lingkup, dan persyaratan proyek.</p>
         </section>
 
         <section class="article-section" id="tipe" tabindex="-1">
@@ -74,21 +81,28 @@ const sections = [
               </tbody>
             </table>
           </div>
-          <p>Untuk contoh membaca incoming dan feeder, buka <a href="/panel-blokset-tipe-d">panduan BlokSeT tipe D untuk LVMDP</a>. Jika tender mencantumkan LVMDP dan MCC dalam satu paket, pisahkan keduanya di permintaan penawaran. Catat fungsi, jumlah unit, serta lampiran tiap panel. Pemasok kemudian bisa merinci kabinet distribusi dan panel kendali motor secara terpisah, sehingga tim pengadaan lebih mudah mencocokkan penawaran dengan daftar peralatan.</p>
+          <p>Untuk contoh membaca incoming dan feeder, buka <a href="/panel-blokset-tipe-d">panduan BlokSeT tipe D untuk LVMDP</a>. Jika tender mencantumkan LVMDP dan MCC dalam satu paket, pisahkan keduanya di permintaan penawaran. Catat fungsi, jumlah unit, serta lampiran tiap panel.</p>
+          <p>Pemasok kemudian bisa merinci kabinet distribusi dan panel kendali motor secara terpisah, sehingga tim pengadaan lebih mudah mencocokkan penawaran dengan daftar peralatan.</p>
         </section>
 
         <section class="article-section" id="contoh" tabindex="-1">
           <h2>Contoh membaca kebutuhan proyek</h2>
-          <p>Bayangkan sebuah gedung memiliki satu panel distribusi utama dan beberapa pompa utilitas. Diagram menunjukkan pasokan utama dibagi ke subpanel lantai dan ke panel pompa. Jika spesifikasi mengharuskan BlokSeT, tipe D relevan untuk membahas distribusi utama. Untuk panel pompa, tinjau daftar motornya secara terpisah. Pompa yang hanya memerlukan operasi hidup atau mati punya kebutuhan berbeda dari pompa yang putarannya perlu diatur mengikuti kebutuhan sistem.</p>
-          <p>Pada contoh yang sama, pengadaan dapat menerima dua penawaran yang menyebut produk BlokSeT tetapi jumlah feeder atau jenis penggeraknya berbeda. Langkah pertama adalah memberi tanda pada diagram untuk menemukan persis bagian mana yang termasuk lingkup masing-masing pemasok. Jika ada feeder cadangan, konfirmasi apakah pemutus dan kelengkapannya sudah disertakan atau hanya tersedia ruang untuk penambahan. Tuliskan hasil klarifikasi agar perbandingan harga bisa dilakukan dengan lingkup yang sama.</p>
-          <p>Jika ruang pemasangan sempit, pembahasan juga perlu mencakup jalur membawa panel ke ruang listrik dan ruang kerja yang tersedia setelah panel terpasang. Untuk proyek dengan kabinet alternatif yang diizinkan konsultan, lihat <a href="/panel-matrix">perbedaan Matrix floor-standing dan wall-mounted</a> sebagai contoh bagaimana bentuk pemasangan bisa berbeda. Kesesuaian produk tetap perlu diperiksa terhadap fungsi dan spesifikasi proyek tersebut.</p>
+          <p>Bayangkan sebuah gedung memiliki satu panel distribusi utama dan beberapa pompa utilitas. Diagram menunjukkan pasokan utama dibagi ke subpanel lantai dan ke panel pompa. Jika spesifikasi mengharuskan BlokSeT, tipe D relevan untuk membahas distribusi utama. Untuk panel pompa, tinjau daftar motornya secara terpisah.</p>
+          <p>Pompa yang hanya memerlukan operasi hidup atau mati punya kebutuhan berbeda dari pompa yang putarannya perlu diatur mengikuti kebutuhan sistem.</p>
+          <p>Pada contoh yang sama, pengadaan dapat menerima dua penawaran yang menyebut produk BlokSeT tetapi jumlah feeder atau jenis penggeraknya berbeda. Langkah pertama adalah memberi tanda pada diagram untuk menemukan persis bagian mana yang termasuk lingkup masing-masing pemasok.</p>
+          <p>Jika ada feeder cadangan, konfirmasi apakah pemutus dan kelengkapannya sudah disertakan atau hanya tersedia ruang untuk penambahan. Tuliskan hasil klarifikasi agar perbandingan harga bisa dilakukan dengan lingkup yang sama.</p>
+          <p>Jika ruang pemasangan sempit, pembahasan juga perlu mencakup jalur membawa panel ke ruang listrik dan ruang kerja yang tersedia setelah panel terpasang. Untuk proyek dengan kabinet alternatif yang diizinkan konsultan, lihat <a href="/panel-matrix">perbedaan Matrix floor-standing dan wall-mounted</a> sebagai contoh bagaimana bentuk pemasangan bisa berbeda.</p>
+          <p>Kesesuaian produk tetap perlu diperiksa terhadap fungsi dan spesifikasi proyek tersebut.</p>
         </section>
 
         <section class="article-section" id="pemilihan" tabindex="-1">
           <h2>Apa yang perlu diperiksa sebelum memilih panel?</h2>
-          <p>Mulai dengan versi terakhir diagram satu garis dan spesifikasi teknis. Catat tegangan sistem, arus nominal yang diminta, data hubung singkat dari perencana, dan jumlah feeder yang perlu dilayani. Untuk panel motor, tambahkan daftar daya motor, metode start atau pengendalian yang direncanakan, dan kebutuhan sinyal ke sistem kontrol. Bila gambar dan daftar peralatan belum selaras, kirim keduanya dan tandai bagian yang perlu dikonfirmasi.</p>
-          <p>Periksa juga kondisi ruang panel. Ukuran ruang yang tertera pada gambar bisa berbeda dari ruang yang benar-benar tersedia setelah tray kabel, pintu, dan peralatan lain dipasang. Catat arah masuk kabel, akses pemasangan dan pemeliharaan, serta batas ukuran kabinet yang diberlakukan proyek. Foto ruang atau gambar tata letak membantu pembahasan jika pengukuran lapangan sudah ada.</p>
-          <p>Jika dokumen mensyaratkan IEC 61439 atau dokumen verifikasi tertentu, mintalah pemasok menunjukkan dokumen yang relevan untuk konfigurasi yang ditawarkan. Pisahkan catatan evaluasi antara persyaratan standar panel dan pemeriksaan unit yang akan dikirim. Untuk penawaran, tentukan siapa yang menyiapkan dokumen dan apakah pengujian bersama atau serah terima tertentu termasuk lingkupnya.</p>
+          <p>Mulai dengan versi terakhir diagram satu garis dan spesifikasi teknis. Catat tegangan sistem, arus nominal yang diminta, data hubung singkat dari perencana, dan jumlah feeder yang perlu dilayani.</p>
+          <p>Untuk panel motor, tambahkan daftar daya motor, metode start atau pengendalian yang direncanakan, dan kebutuhan sinyal ke sistem kontrol. Bila gambar dan daftar peralatan belum selaras, kirim keduanya dan tandai bagian yang perlu dikonfirmasi.</p>
+          <p>Periksa juga kondisi ruang panel. Ukuran ruang yang tertera pada gambar bisa berbeda dari ruang yang benar-benar tersedia setelah tray kabel, pintu, dan peralatan lain dipasang. Catat arah masuk kabel, akses pemasangan dan pemeliharaan, serta batas ukuran kabinet yang diberlakukan proyek.</p>
+          <p>Foto ruang atau gambar tata letak membantu pembahasan jika pengukuran lapangan sudah ada.</p>
+          <p>Jika dokumen mensyaratkan IEC 61439 atau dokumen verifikasi tertentu, mintalah pemasok menunjukkan dokumen yang relevan untuk konfigurasi yang ditawarkan. Pisahkan catatan evaluasi antara persyaratan standar panel dan pemeriksaan unit yang akan dikirim.</p>
+          <p>Untuk penawaran, tentukan siapa yang menyiapkan dokumen dan apakah pengujian bersama atau serah terima tertentu termasuk lingkupnya.</p>
         </section>
 
         <section class="article-section" id="penawaran" tabindex="-1">
@@ -102,15 +116,20 @@ const sections = [
           </ul>
           <p>Jika ada selisih harga, minta pemasok menandai bagian yang berbeda sebelum menilai mana yang lebih sesuai. Pilihan komponen, pengujian, atau instalasi yang tidak tercakup dapat mengubah total biaya proyek. Jika spesifikasi masih dalam revisi, minta penawaran menyebutkan asumsi yang dipakai agar perubahan berikutnya lebih mudah ditelusuri.</p>
           <h3>Contoh klarifikasi saat dua penawaran berbeda</h3>
-          <p>Misalkan penawaran A mencantumkan satu jalur masuk dan enam feeder, sedangkan penawaran B hanya menulis satu set panel distribusi. Minta penawaran B merinci jumlah feeder, tipe pemutus yang ditawarkan, dan fungsi masing-masing jalur berdasarkan diagram yang sama. Tanyakan juga apakah keenam feeder pada penawaran A semuanya sudah dilengkapi pemutus atau sebagian berupa ruang cadangan. Dengan begitu, tim pengadaan bisa mengetahui apakah selisih harga berasal dari konfigurasi panel atau dari pekerjaan yang dihitung terpisah.</p>
-          <p>Untuk memperjelas jawaban, buat catatan per butir berisi persyaratan proyek, isi penawaran, dan hal yang belum dikonfirmasi. Jika dokumen tender meminta pengujian sebelum pengiriman, tuliskan apakah pemasok memasukkan pengujian, siapa yang dapat menyaksikannya, serta laporan apa yang diterima. Jika harga termasuk pengiriman, minta lokasi tujuan dan batas tanggung jawab yang dicakup. Penempatan panel ke ruang listrik bisa memerlukan pembahasan terpisah dari pengiriman ke alamat proyek.</p>
-          <p>Pada panel motor, lakukan cara yang sama per tag motor. Cocokkan daya motor, metode kendali yang diminta, serta sinyal yang perlu dipertukarkan dengan sistem lain. Jika ada permintaan penggerak kecepatan variabel, pastikan penawaran menjelaskan motor mana yang dilayani dan komponen mana yang masuk lingkup. Langkah ini membantu menemukan perbedaan sebelum surat pesanan dibuat, ketika perbaikan dokumen masih bisa dibahas bersama pemasok.</p>
-          <p>Setelah klarifikasi diterima, minta revisi yang menampilkan asumsi dan pengecualian secara tertulis. Gunakan revisi itu untuk menilai harga, jadwal, dan kelengkapan dokumen. Simpan juga nomor revisi diagram yang dijadikan dasar, sehingga perubahan setelah penawaran dapat ditelusuri ke feeder, kabinet, atau pekerjaan tertentu. Catatan ini berguna saat pembahasan bergeser dari pengadaan ke tim teknik dan pemasangan.</p>
+          <p>Misalkan penawaran A mencantumkan satu jalur masuk dan enam feeder, sedangkan penawaran B hanya menulis satu set panel distribusi. Minta penawaran B merinci jumlah feeder, tipe pemutus yang ditawarkan, dan fungsi masing-masing jalur berdasarkan diagram yang sama.</p>
+          <p>Tanyakan juga apakah keenam feeder pada penawaran A semuanya sudah dilengkapi pemutus atau sebagian berupa ruang cadangan. Dengan begitu, tim pengadaan bisa mengetahui apakah selisih harga berasal dari konfigurasi panel atau dari pekerjaan yang dihitung terpisah.</p>
+          <p>Untuk memperjelas jawaban, buat catatan per butir berisi persyaratan proyek, isi penawaran, dan hal yang belum dikonfirmasi. Jika dokumen tender meminta pengujian sebelum pengiriman, tuliskan apakah pemasok memasukkan pengujian, siapa yang dapat menyaksikannya, serta laporan apa yang diterima.</p>
+          <p>Jika harga termasuk pengiriman, minta lokasi tujuan dan batas tanggung jawab yang dicakup. Penempatan panel ke ruang listrik bisa memerlukan pembahasan terpisah dari pengiriman ke alamat proyek.</p>
+          <p>Pada panel motor, lakukan cara yang sama per tag motor. Cocokkan daya motor, metode kendali yang diminta, serta sinyal yang perlu dipertukarkan dengan sistem lain. Jika ada permintaan penggerak kecepatan variabel, pastikan penawaran menjelaskan motor mana yang dilayani dan komponen mana yang masuk lingkup.</p>
+          <p>Langkah ini membantu menemukan perbedaan sebelum surat pesanan dibuat, ketika perbaikan dokumen masih bisa dibahas bersama pemasok.</p>
+          <p>Setelah klarifikasi diterima, minta revisi yang menampilkan asumsi dan pengecualian secara tertulis. Gunakan revisi itu untuk menilai harga, jadwal, dan kelengkapan dokumen. Simpan juga nomor revisi diagram yang dijadikan dasar, sehingga perubahan setelah penawaran dapat ditelusuri ke feeder, kabinet, atau pekerjaan tertentu.</p>
+          <p>Catatan ini berguna saat pembahasan bergeser dari pengadaan ke tim teknik dan pemasangan.</p>
         </section>
 
         <section class="article-section" id="persiapan" tabindex="-1">
           <h2>Data untuk konsultasi proyek</h2>
-          <p>Siapkan diagram satu garis dengan nomor revisi, daftar beban atau feeder, lokasi pemasangan, dan target pengiriman. Sertakan spesifikasi tender jika konsultan sudah menetapkan BlokSeT atau menentukan tipe tertentu. Jika belum ada daftar lengkap, mulai dari gambar yang tersedia dan sebutkan mana yang masih berubah. Untuk pembahasan awal, Anda bisa mengirim ringkasan fungsi panel dan jumlah jalur yang diperkirakan.</p>
+          <p>Siapkan diagram satu garis dengan nomor revisi, daftar beban atau feeder, lokasi pemasangan, dan target pengiriman. Sertakan spesifikasi tender jika konsultan sudah menetapkan BlokSeT atau menentukan tipe tertentu. Jika belum ada daftar lengkap, mulai dari gambar yang tersedia dan sebutkan mana yang masih berubah.</p>
+          <p>Untuk pembahasan awal, Anda bisa mengirim ringkasan fungsi panel dan jumlah jalur yang diperkirakan.</p>
           <p>Gunakan <a href="/#penawaran">daftar persiapan penawaran di beranda</a> saat mengumpulkan data. Jika panel merupakan bagian dari penggantian instalasi lama, tambahkan foto panel yang ada, keterbatasan akses, dan jadwal penghentian sementara bila sudah ditetapkan. Informasi itu membantu membedakan harga panel dari lingkup pekerjaan lapangan yang perlu disiapkan.</p>
         </section>
         <div class="article-cta"><strong>Sudah punya dokumen proyek?</strong><a href={whatsapp('BlokSeT')}>Bahas penawaran dengan Yudhi</a></div>
@@ -128,9 +147,9 @@ const sections = [
   .hero-copy nav { font-size:.9rem; margin-bottom:1rem; }
   h1 { font-family:inherit; font-size:clamp(2rem,5vw,3.75rem); line-height:1.15; max-width:23ch; }
   .reading-zone { background:#f1f5f2; color:#242820; padding-block:clamp(2rem,5vw,4.5rem); }
-  .article-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(205px,275px); gap:clamp(1.5rem,5vw,4rem); align-items:start; }
   .article-body { max-width:72ch; font-size:1.06rem; line-height:1.8; }
   .article-body p, .article-body ul { margin-bottom:1rem; }
+  .article-body p + p { margin-top:0; }
   .article-body ul,.toc ol { padding-left:1.35rem; }
   .article-body h3 { margin:1.3rem 0 .55rem; line-height:1.3; }
   .article-body section { margin-top:2.5rem; scroll-margin-top:1rem; }
@@ -150,5 +169,4 @@ const sections = [
   .type-table thead th { background:#e2eee8; }
   .type-table tbody th { width:1%; white-space:nowrap; }
   .article-cta { display:flex; flex-wrap:wrap; gap:.7rem 1.5rem; margin:1.7rem 0 1rem; }
-  @media(max-width:760px) { .article-layout { grid-template-columns:1fr; } }
 </style>

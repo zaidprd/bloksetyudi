@@ -6,6 +6,7 @@ dist
 .env
 .env.*
 data
-src/published
+src/published/*
+!src/published/panel-listrik.json
 public/uploads/articles
 *.zip

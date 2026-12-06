@@ -179,3 +179,35 @@ Gunakan jendela privat di perangkat bersama, lalu tutup jendela itu saat selesai
   Oracle Database, draf lintas perangkat, dan penjadwalan lewat n8n belum
   dikerjakan. Akses admin browser sudah selesai, sehingga pekerjaan itu
   bisa dilanjutkan nanti.
+
+### Deploy otomatis saat push ke main
+
+Setelah dipasang sekali, timer di VM mengecek cabang `main` sekitar setiap
+lima menit. Skrip membangun image yang ditandai dengan commit, mengganti hanya
+layanan Simetri, lalu mengecek situs publik, sitemap, dan akses admin. Jika
+pemeriksaan gagal dan rollback berhasil, percobaan commit itu ditunda sampai
+ada commit baru. Proyek Compose n8n, Caddy, dan Hermes tetap dikelola terpisah.
+Artikel yang diterbitkan dari editor langsung tersedia di situs dan sitemap
+lewat volume data VM, sehingga publikasi artikel tidak memerlukan build.
+
+Di VM yang sudah menjalankan Simetri, jalankan perintah berikut dari
+`~/bloksetyudi`. Salin unit dari checkout dan aktifkan timer sistem:
+
+```bash
+cd ~/bloksetyudi && git pull --ff-only
+sudo install -m 0644 deploy/simetri-auto-deploy.service deploy/simetri-auto-deploy.timer /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now simetri-auto-deploy.timer
+```
+
+Untuk menjalankan uji deploy segera dan melihat hasilnya:
+
+```bash
+sudo systemctl start simetri-auto-deploy.service
+sudo journalctl -u simetri-auto-deploy.service -n 60 --no-pager
+systemctl list-timers simetri-auto-deploy.timer
+```
+
+Jika perlu menjeda deploy otomatis, gunakan
+`sudo systemctl disable --now simetri-auto-deploy.timer`. Ini menghentikan
+jadwal tanpa menghentikan situs. URL admin yang dilindungi dan jaringan
+`simetri_proxy` harus sudah berfungsi sebelum timer diaktifkan.

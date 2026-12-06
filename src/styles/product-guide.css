@@ -1,6 +1,7 @@
-.guide-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(205px,275px); justify-content:space-between; align-items:start; gap:clamp(1.5rem,5vw,4rem); }
-  .guide-body p,.guide-body li { line-height:1.72; }
-  .guide-body p + p { margin-top:.9rem; }
+.guide-grid { display:grid; grid-template-columns:minmax(0,65ch); justify-content:center; gap:clamp(1.5rem,5vw,3rem); }
+.guide-body { min-width:0; text-align:start; }
+  .guide-body p,.guide-body li { line-height:1.7; }
+  .guide-body p + p { margin-top:1.15em; }
   .guide-body section { margin-top:2rem; scroll-margin-top:1rem; }
   .guide-body h3 { margin:1rem 0 .5rem; }
   .guide-body h2 { font-size:clamp(1.35rem,2.5vw,1.95rem); margin-bottom:.7rem; }
@@ -10,4 +11,3 @@
   .guide-body figure { display:grid; justify-items:center; background:white; padding:1rem; margin-top:1rem; border:1px solid var(--line); border-radius:.7rem; }
   .guide-body figure img { width:auto; height:auto; max-height:360px; }
   .guide-body figcaption { font-size:.9rem; color:var(--muted); }
-  @media(max-width:760px) { .guide-grid { grid-template-columns:1fr; } }

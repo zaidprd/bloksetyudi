@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
-import { mkdir } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { copyFile, mkdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import sirv from 'sirv';
 import { handler } from './dist/server/entry.mjs';
@@ -11,6 +12,14 @@ const directory = join(dataDirectory, 'published');
 const mediaDirectory = join(dataDirectory, 'uploads');
 process.env.SIMETRI_DATA_DIR = dataDirectory;
 await Promise.all([mkdir(directory, { recursive: true }), mkdir(mediaDirectory, { recursive: true })]);
+
+// Preserve articles that have already been edited or withdrawn from the admin.
+const initialArticle = 'panel-listrik.json';
+try {
+  await copyFile(join(root, 'src', 'published', initialArticle), join(directory, initialArticle), constants.COPYFILE_EXCL);
+} catch (error) {
+  if (error.code !== 'EEXIST') throw error;
+}
 
 const serveAssets = sirv(join(root, 'dist', 'client'), { etag: true, extensions: ['html'] });
 const serveMedia = sirv(mediaDirectory, { dev: true, etag: true, extensions: [] });

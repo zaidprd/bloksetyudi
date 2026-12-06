@@ -1,0 +1,12 @@
+[Unit]
+Description=Deploy Simetri dari GitHub
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=opc
+WorkingDirectory=/home/opc/bloksetyudi
+ExecStart=/usr/bin/bash /home/opc/bloksetyudi/deploy/oracle-auto-deploy.sh
+TimeoutStartSec=20min
