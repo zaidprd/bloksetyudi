@@ -33,8 +33,8 @@ type ManagedArticle = Metadata & ArticleSummary & { html: string };
 type Draft = Partial<Metadata> & { blocks: PartialBlock[]; editing?: ArticleSummary; scheduleAt?: string };
 
 const scheduleLabel = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' });
-function isScheduled(article?: ArticleSummary) {
-  return Boolean(article && !article.unpublishedAt && Date.parse(article.publishedAt) > Date.now());
+function isScheduled(article?: ArticleSummary, now = Date.now()) {
+  return Boolean(article && !article.unpublishedAt && Date.parse(article.publishedAt) > now);
 }
 
 async function articleRequest(input: object) {
@@ -94,10 +94,20 @@ export default function ArticleEditor() {
   const [editing, setEditing] = useState<ArticleSummary | undefined>(draft?.editing);
   const [articles, setArticles] = useState<ArticleSummary[]>([]);
   const [articlePage, setArticlePage] = useState(1);
+  const [listTime, setListTime] = useState(Date.now);
+  useEffect(() => {
+    const interval = window.setInterval(() => setListTime(Date.now()), 15_000);
+    return () => window.clearInterval(interval);
+  }, []);
+  const articleGroup = (article: ArticleSummary) => isScheduled(article, listTime) ? 0 : article.unpublishedAt ? 1 : 2;
+  const orderedArticles = [...articles].sort((a, b) =>
+    articleGroup(a) - articleGroup(b) ||
+    Date.parse(a.publishedAt) - Date.parse(b.publishedAt) ||
+    a.title.localeCompare(b.title, 'id'));
   const pageCount = Math.max(1, Math.ceil(articles.length / articlesPerPage));
   const visiblePage = Math.min(articlePage, pageCount);
   const firstArticle = (visiblePage - 1) * articlesPerPage;
-  const visibleArticles = articles.slice(firstArticle, firstArticle + articlesPerPage);
+  const visibleArticles = orderedArticles.slice(firstArticle, firstArticle + articlesPerPage);
   const [scheduleAt, setScheduleAt] = useState(draft?.scheduleAt ?? '');
   const scheduled = isScheduled(editing);
   const canSchedule = !editing || scheduled || Boolean(editing.unpublishedAt);
@@ -324,7 +334,7 @@ export default function ArticleEditor() {
         {articles.length ? <div className="article-list-scroll" key={visiblePage} tabIndex={0} role="region" aria-label="Daftar artikel">
           <ul>{visibleArticles.map(item => <li key={item.slug}>
           <button type="button" className="secondary" disabled={publishing} onClick={() => openArticle(item)}>{item.title}</button>
-          <span>{isScheduled(item) ? 'Terjadwal · ' + scheduleLabel.format(new Date(item.publishedAt)) + ' WIB' : item.unpublishedAt ? 'Belum tayang' : 'Terbit'}</span>
+          <span>{isScheduled(item, listTime) ? 'Terjadwal · ' + scheduleLabel.format(new Date(item.publishedAt)) + ' WIB' : item.unpublishedAt ? 'Belum tayang' : 'Terbit'}</span>
           </li>)}</ul>
         </div> : <p>Artikel yang disimpan di server akan tampil di sini.</p>}
         {pageCount > 1 && <nav className="article-pagination editor-actions" aria-label="Halaman daftar artikel">

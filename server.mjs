@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import sirv from 'sirv';
 import { handler } from './dist/server/entry.mjs';
 import { createArticleHandler } from './src/lib/local-publishing.mjs';
-import { editorialArticleSlugs } from './src/data/editorial-articles.mjs';
+import { approvedEditorialSlugs, editorialArticleSlugs, suspendedEditorialSlugs } from './src/data/editorial-articles.mjs';
 import { editorialDraftBaselines } from './src/data/editorial-draft-baselines.mjs';
 import { reviewedDraftBaselines } from './src/data/editorial-reviewed-baselines.mjs';
 
@@ -51,33 +51,51 @@ const savedArticles = await Promise.all(articleFiles.map(async filename => {
   return [filename, { raw, article: JSON.parse(raw) }];
 }));
 const byFilename = new Map(savedArticles);
+const now = Date.now();
+const updatedAt = new Date(now).toISOString();
+async function saveEditorialArticle(filename, article) {
+  const destination = join(directory, filename);
+  const pending = destination + '.' + randomUUID() + '.tmp';
+  try {
+    await writeFile(pending, JSON.stringify(article, null, 2) + '\n', { flag: 'wx' });
+    await rename(pending, destination);
+  } finally {
+    await rm(pending, { force: true });
+  }
+}
+
+const editorialHoldMarker = join(dataDirectory, '.editorial-hold-december-batch');
+const holdApplied = await readFile(editorialHoldMarker, 'utf8').catch(error => {
+  if (error.code !== 'ENOENT') throw error;
+  return '';
+});
+if (!holdApplied) {
+  for (const slug of suspendedEditorialSlugs) {
+    const filename = slug + '.json';
+    const saved = byFilename.get(filename);
+    if (!saved || saved.article.unpublishedAt || !(Date.parse(saved.article.publishedAt) > now)) continue;
+    saved.article = { ...saved.article, unpublishedAt: updatedAt, updatedAt };
+    await saveEditorialArticle(filename, saved.article);
+  }
+  await writeFile(editorialHoldMarker, updatedAt + '\n');
+}
+
 const occupiedDays = new Set(savedArticles.flatMap(([, { article }]) =>
   !article.unpublishedAt && Number.isFinite(Date.parse(article.publishedAt))
     ? [publicationDay.format(new Date(article.publishedAt))]
     : []));
-const now = Date.now();
 let slot = Date.parse('2026-12-08T08:00:00+07:00');
-for (const slug of editorialArticleSlugs) {
+for (const slug of approvedEditorialSlugs) {
   const filename = slug + '.json';
   const saved = byFilename.get(filename);
   if (!saved?.article.unpublishedAt) continue;
-  const reviewed = reviewedDraftBaselines[slug] ?? createHash('sha256')
-    .update((await readFile(join(root, 'src', 'published', filename), 'utf8')).replace(/\r\n/g, '\n'))
-    .digest('hex');
+  const reviewed = reviewedDraftBaselines[slug];
   if (createHash('sha256').update(saved.raw).digest('hex') !== reviewed) continue;
   while (slot <= now || occupiedDays.has(publicationDay.format(new Date(slot)))) slot += 86_400_000;
 
   const publishedAt = new Date(slot).toISOString();
   const { unpublishedAt, ...draft } = saved.article;
-  const scheduled = { ...draft, publishedAt, updatedAt: new Date(now).toISOString() };
-  const destination = join(directory, filename);
-  const pending = destination + '.' + randomUUID() + '.tmp';
-  try {
-    await writeFile(pending, JSON.stringify(scheduled, null, 2) + '\n', { flag: 'wx' });
-    await rename(pending, destination);
-  } finally {
-    await rm(pending, { force: true });
-  }
+  await saveEditorialArticle(filename, { ...draft, publishedAt, updatedAt });
   occupiedDays.add(publicationDay.format(new Date(slot)));
 }
 

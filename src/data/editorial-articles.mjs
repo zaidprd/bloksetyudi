@@ -1,15 +1,20 @@
-export const editorialArticleSlugs = [
+export const approvedEditorialSlugs = [
   'checklist-penawaran-panel-blokset',
   'blokset-mf-vs-mw-mcc',
   'form-3b-vs-4b-panel-blokset',
   'icw-panel-icu-pemutus',
   'checklist-fat-panel-blokset',
+];
+
+export const suspendedEditorialSlugs = [
   'sld-ga-wiring-diagram-panel',
   'verifikasi-desain-rutin-iec-61439',
   'selektivitas-cascading-pemutus-panel',
   'harmonisa-kapasitor-bank-panel',
   'akses-depan-belakang-panel-blokset',
 ];
+
+export const editorialArticleSlugs = [...approvedEditorialSlugs, ...suspendedEditorialSlugs];
 
 export const editorialRelatedSlugs = {
   'checklist-penawaran-panel-blokset': ['sld-ga-wiring-diagram-panel', 'checklist-fat-panel-blokset'],
