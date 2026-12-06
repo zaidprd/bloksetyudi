@@ -1,6 +1,7 @@
 ---
 import ArticleFrame from './ArticleFrame';
 import ShareLinks from './ShareLinks.astro';
+import { distributionPanelImage } from '../data/published';
 import { bloksetImage, typeImage, whatsapp } from '../data/catalog';
 
 const { title, url } = Astro.props;
@@ -15,7 +16,7 @@ const guides = [
   { href: '/apa-itu-panel-blokset', title: 'Apa Itu Panel BlokSeT? Fungsi, 5 Tipe, dan Panduan Pemilihan', image: bloksetImage },
   { href: '/panel-blokset-tipe-d', title: 'Panel BlokSeT Tipe D untuk LVMDP', image: typeImage('D') },
   { href: '/panel-blokset-tipe-dc', title: 'Panel BlokSeT Tipe Dc untuk Kapasitor Bank', image: typeImage('Dc') },
-  { href: '/panel-listrik', title: 'Panel Listrik dan Cara Memilihnya', image: bloksetImage },
+  { href: '/panel-listrik', title: 'Panel Listrik dan Cara Memilihnya', image: distributionPanelImage },
 ].filter(guide => guide.href !== path).slice(0, 3);
 ---
 <div class="article-end">

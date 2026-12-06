@@ -2,13 +2,18 @@
 import ArticleFrame from '../../components/ArticleFrame';
 import CatalogLayout from '../../layouts/CatalogLayout.astro';
 import { bloksetImage, typeImage } from '../../data/catalog';
-import { readPublishedArticles } from '../../data/published';
+import { distributionPanelImage, readPublishedArticles } from '../../data/published';
 
 export const prerender = false;
 const publishedArticles = await readPublishedArticles();
 
 const articles = [
-  ...publishedArticles.map(article => ({ href: '/' + article.slug, title: article.title, summary: article.description, image: article.cover || bloksetImage })),
+  ...publishedArticles.map(article => ({
+    href: '/' + article.slug,
+    title: article.title,
+    summary: article.description,
+    image: article.cover || (article.slug === 'panel-listrik' ? distributionPanelImage : bloksetImage),
+  })),
   {
     href: '/apa-itu-panel-blokset',
     title: 'Apa Itu Panel BlokSeT? Fungsi, 5 Tipe, dan Panduan Pemilihan',

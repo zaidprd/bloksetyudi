@@ -1,4 +1,5 @@
 ---
+import { distributionPanelImage } from '../data/published';
 import ArticleFrame from './ArticleFrame';
 import ArticleSpotlight from './ArticleSpotlight';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
@@ -6,7 +7,8 @@ import type { PublishedArticle } from '../data/published';
 import { bloksetImage } from '../data/catalog';
 
 const { article } = Astro.props as { article: PublishedArticle };
-const image = article.cover || bloksetImage;
+const image = article.cover || (article.slug === 'panel-listrik' ? distributionPanelImage : bloksetImage);
+const coverAlt = article.coverAlt || (article.slug === 'panel-listrik' && !article.cover ? 'Panel distribusi listrik' : '');
 const canonical = new URL('/' + article.slug, Astro.site ?? Astro.url);
 const publishedDate = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'Asia/Jakarta' }).format(new Date(article.publishedAt));
 const schema = {
@@ -36,7 +38,7 @@ const headings = [...article.html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)
         <h2>Daftar isi</h2>
         <ol>{headings.map(item => <li><a href={'#' + item.id} set:html={item.label} /></li>)}</ol>
       </nav>}
-      <ArticleFrame title={article.title} image={image} alt={article.coverAlt} />
+      <ArticleFrame title={article.title} image={image} alt={coverAlt} />
       <ArticleSpotlight slug={article.slug} />
       <div class="published-content simetri-article-media" set:html={content} />
 </ArticleLayout>

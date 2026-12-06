@@ -39,3 +39,4 @@ export async function readPublishedArticles() {
   return articles.filter((article): article is PublishedArticle => Boolean(article))
     .sort((first, second) => second.publishedAt.localeCompare(first.publishedAt));
 }
+export const distributionPanelImage = '/img/panel_listrik_distribusi_simetri.webp';
