@@ -1,13 +1,14 @@
 import { createServer } from 'node:http';
 import { createHash, randomUUID } from 'node:crypto';
 import { constants } from 'node:fs';
-import { copyFile, mkdir, readFile, rename, rm } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import sirv from 'sirv';
 import { handler } from './dist/server/entry.mjs';
 import { createArticleHandler } from './src/lib/local-publishing.mjs';
 import { editorialArticleSlugs } from './src/data/editorial-articles.mjs';
 import { editorialDraftBaselines } from './src/data/editorial-draft-baselines.mjs';
+import { reviewedDraftBaselines } from './src/data/editorial-reviewed-baselines.mjs';
 
 const root = process.cwd();
 const dataDirectory = resolve(process.env.SIMETRI_DATA_DIR || './data');
@@ -39,6 +40,45 @@ for (const slug of initialArticles) {
       await rm(pending, { force: true });
     }
   }
+}
+
+// Assign a publication slot only to the editorial seeds approved for this batch.
+// A changed fingerprint means the admin already owns that article's schedule or content.
+const publicationDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', dateStyle: 'short' });
+const articleFiles = (await readdir(directory)).filter(name => name.endsWith('.json'));
+const savedArticles = await Promise.all(articleFiles.map(async filename => {
+  const raw = (await readFile(join(directory, filename), 'utf8')).replace(/\r\n/g, '\n');
+  return [filename, { raw, article: JSON.parse(raw) }];
+}));
+const byFilename = new Map(savedArticles);
+const occupiedDays = new Set(savedArticles.flatMap(([, { article }]) =>
+  !article.unpublishedAt && Number.isFinite(Date.parse(article.publishedAt))
+    ? [publicationDay.format(new Date(article.publishedAt))]
+    : []));
+const now = Date.now();
+let slot = Date.parse('2026-12-08T08:00:00+07:00');
+for (const slug of editorialArticleSlugs) {
+  const filename = slug + '.json';
+  const saved = byFilename.get(filename);
+  if (!saved?.article.unpublishedAt) continue;
+  const reviewed = reviewedDraftBaselines[slug] ?? createHash('sha256')
+    .update((await readFile(join(root, 'src', 'published', filename), 'utf8')).replace(/\r\n/g, '\n'))
+    .digest('hex');
+  if (createHash('sha256').update(saved.raw).digest('hex') !== reviewed) continue;
+  while (slot <= now || occupiedDays.has(publicationDay.format(new Date(slot)))) slot += 86_400_000;
+
+  const publishedAt = new Date(slot).toISOString();
+  const { unpublishedAt, ...draft } = saved.article;
+  const scheduled = { ...draft, publishedAt, updatedAt: new Date(now).toISOString() };
+  const destination = join(directory, filename);
+  const pending = destination + '.' + randomUUID() + '.tmp';
+  try {
+    await writeFile(pending, JSON.stringify(scheduled, null, 2) + '\n', { flag: 'wx' });
+    await rename(pending, destination);
+  } finally {
+    await rm(pending, { force: true });
+  }
+  occupiedDays.add(publicationDay.format(new Date(slot)));
 }
 
 const serveAssets = sirv(join(root, 'dist', 'client'), { etag: true, extensions: ['html'] });

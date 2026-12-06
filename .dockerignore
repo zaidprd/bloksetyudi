@@ -14,5 +14,10 @@ src/published/*
 !src/published/form-3b-vs-4b-panel-blokset.json
 !src/published/icw-panel-icu-pemutus.json
 !src/published/checklist-fat-panel-blokset.json
+!src/published/sld-ga-wiring-diagram-panel.json
+!src/published/verifikasi-desain-rutin-iec-61439.json
+!src/published/selektivitas-cascading-pemutus-panel.json
+!src/published/harmonisa-kapasitor-bank-panel.json
+!src/published/akses-depan-belakang-panel-blokset.json
 public/uploads/articles
 *.zip

@@ -2,14 +2,14 @@
 import ArticleFrame from './ArticleFrame';
 import ShareLinks from './ShareLinks.astro';
 import { distributionPanelImage, readPublishedArticle } from '../data/published';
-import { editorialArticleSlugs } from '../data/editorial-articles.mjs';
+import { editorialRelatedSlugs } from '../data/editorial-articles.mjs';
 import { bloksetImage, typeImage, whatsapp } from '../data/catalog';
 
 const { title, url } = Astro.props;
 const path = new URL(url).pathname;
 const draftSlug = path.slice(1);
-const relatedSlugs = editorialArticleSlugs.includes(draftSlug)
-  ? editorialArticleSlugs.filter(slug => slug !== draftSlug)
+const relatedSlugs = Object.hasOwn(editorialRelatedSlugs, draftSlug)
+  ? editorialRelatedSlugs[draftSlug as keyof typeof editorialRelatedSlugs]
   : [];
 const relatedArticles = (await Promise.all(relatedSlugs.map(readPublishedArticle)))
   .flatMap(article => article ? [{ href: '/' + article.slug, title: article.title, image: article.cover || bloksetImage }] : []);
