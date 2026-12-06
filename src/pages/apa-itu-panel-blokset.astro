@@ -42,7 +42,7 @@ const sections = [
           <p>Kapasitas yang dipilih juga perlu dibaca bersama persyaratan hubung singkat dan kondisi pemasangan. Rujuk <a href={schneiderLink}>informasi produk BlokSeT Schneider Electric</a> saat mencocokkan spesifikasi.</p>
           <p>Dalam pembahasan pengadaan, kata kabinet biasanya merujuk pada fisik atau konstruksi panel. Isi dan susunan internalnya bergantung pada fungsi. Foto panel dapat membantu Anda mengenali bentuk kabinet dan letak kompartemen.</p>
           <p>Untuk memeriksa jumlah feeder, tipe pemutus, dan terminal kabel, gunakan daftar peralatan serta gambar penawaran karena rincian tersebut tidak selalu terlihat dari luar.</p>
-          <figure><img src={typeImage('D')} width="700" height="1050" loading="lazy" alt="Kabinet panel distribusi BlokSeT tipe D dengan pintu terbuka" /><figcaption>BlokSeT tipe D dengan pintu terbuka. Foto PT Simetri Putra Perkasa.</figcaption></figure>
+          <figure><img src="/img/blokset-d-simetri-420.webp" srcset={`/img/blokset-d-simetri-420.webp 420w, ${typeImage('D')} 700w`} sizes="240px" width="240" height="360" loading="lazy" alt="Kabinet panel distribusi BlokSeT tipe D dengan pintu terbuka" /><figcaption>BlokSeT tipe D dengan pintu terbuka. Foto PT Simetri Putra Perkasa.</figcaption></figure>
         </section>
 
         <section class="article-section" id="lvmdp" tabindex="-1">
@@ -127,7 +127,6 @@ const sections = [
   .toc,.article-cta { padding:clamp(1rem,2vw,1.5rem); border-radius:.7rem; background:#fff; border:1px solid var(--line); }
   .toc { margin-block:1.5rem; }
   figure { display:grid; justify-items:center; background:white; padding:1rem; border-radius:.7rem; }
-  figure img { width:auto; height:auto; max-height:360px; max-width:100%; }
   figcaption { font-size:.9rem; }
   .type-table { overflow-x:auto; margin-bottom:1rem; }
   .type-table:focus-visible { outline:2px solid #17645c; outline-offset:3px; }
