@@ -24,7 +24,7 @@ export async function readPublishedArticle(slug: string): Promise<PublishedArtic
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
   try {
     const article = JSON.parse(await readFile(join(directory(), slug + '.json'), 'utf8')) as PublishedArticle;
-    return article.unpublishedAt ? undefined : article;
+    return article.unpublishedAt || Date.parse(article.publishedAt) > Date.now() ? undefined : article;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
   }

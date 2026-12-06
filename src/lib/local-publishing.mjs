@@ -5,6 +5,7 @@ import sanitizeHtml from 'sanitize-html';
 
 const maxRequestBytes = 8 * 1024 * 1024;
 const maxImageBytes = 1024 * 1024;
+const jakartaDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', dateStyle: 'short' });
 
 function fail(status, message) {
   throw Object.assign(new Error(message), { status });
@@ -35,12 +36,14 @@ function officeLink(href) {
 
 export function createArticleHandler({ root, directory, mediaDirectory, logger = console }) {
   const pending = new Set();
+  let scheduling = false;
   return async (req, res) => {
     const respond = (status, body) => {
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify(body));
     };
     let activeSlug;
+    let ownsSchedule = false;
     try {
       const host = req.headers.host ?? '';
       if (req.method !== 'POST') return respond(405, { message: 'Gunakan tombol Terbitkan lokal.' });
@@ -60,7 +63,7 @@ export function createArticleHandler({ root, directory, mediaDirectory, logger =
         }));
         return respond(200, { articles: articles.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)) });
       }
-      if (!['create', 'open', 'update', 'unpublish'].includes(action)) fail(400, 'Tindakan tidak dikenal.');
+      if (!['create', 'open', 'update', 'unpublish', 'schedule', 'cancelSchedule'].includes(action)) fail(400, 'Tindakan tidak dikenal.');
       const slug = text(input?.slug, 100);
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(400, 'Slug artikel tidak valid.');
       if (pending.has(slug)) fail(409, 'Artikel sedang disimpan. Coba lagi.');
@@ -72,7 +75,7 @@ export function createArticleHandler({ root, directory, mediaDirectory, logger =
         return null;
       });
       if (action === 'create' && previous) fail(409, 'Slug ini sudah dipakai. Buka artikelnya dari daftar kelola.');
-      if (action !== 'create' && !previous) fail(404, 'Artikel tidak ditemukan.');
+      if (!['create', 'schedule'].includes(action) && !previous) fail(404, 'Artikel tidak ditemukan.');
       if (action === 'open') return respond(200, { article: previous });
       if (previous && input.version !== (previous.updatedAt ?? previous.publishedAt)) {
         fail(409, 'Artikel sudah berubah. Buka ulang dari daftar sebelum menyimpan.');
@@ -89,11 +92,36 @@ export function createArticleHandler({ root, directory, mediaDirectory, logger =
         }
       }
 
-      if (action === 'unpublish') {
-        const now = new Date().toISOString();
+      const now = new Date().toISOString();
+      const previousTime = previous ? Date.parse(previous.publishedAt) : NaN;
+      const scheduled = previous && !previous.unpublishedAt && previousTime > Date.parse(now);
+      if (action === 'cancelSchedule' && !scheduled) fail(409, 'Jadwal sudah berubah. Muat ulang daftar artikel.');
+      if (action === 'unpublish' && scheduled) fail(409, 'Gunakan Batalkan jadwal untuk artikel ini.');
+
+      if (action === 'unpublish' || action === 'cancelSchedule') {
         const article = { ...previous, unpublishedAt: now, updatedAt: now };
         await saveRecord(article);
         return respond(200, { article });
+      }
+      let publishAt;
+      if (action === 'schedule') {
+        if (previous && !scheduled && !previous.unpublishedAt) {
+          fail(409, 'Artikel sudah terbit. Gunakan Simpan perubahan.');
+        }
+        const date = new Date(text(input?.publishAt, 40));
+        if (!Number.isFinite(date.getTime()) || date.getTime() <= Date.now()) {
+          fail(400, 'Pilih waktu terbit WIB yang masih akan datang.');
+        }
+        if (scheduling) fail(409, 'Jadwal lain sedang disimpan. Coba lagi.');
+        scheduling = true;
+        ownsSchedule = true;
+        publishAt = date.toISOString();
+        const files = (await readdir(directory)).filter(name => name.endsWith('.json') && name !== slug + '.json');
+        const articles = await Promise.all(files.map(name => readFile(join(directory, name), 'utf8').then(JSON.parse)));
+        const day = jakartaDay.format(date);
+        if (articles.some(article => !article.unpublishedAt && jakartaDay.format(new Date(article.publishedAt)) === day)) {
+          fail(409, 'Tanggal ini sudah punya artikel. Pilih tanggal lain.');
+        }
       }
       const title = text(input?.title, 180);
       const description = text(input?.description, 350);
@@ -153,15 +181,17 @@ export function createArticleHandler({ root, directory, mediaDirectory, logger =
           .catch(error => { if (error.code !== 'EEXIST') throw error; })));
       }
 
-      const now = new Date().toISOString();
-      const article = { title, description, slug, author, cover, coverAlt, html, publishedAt: previous?.publishedAt ?? now, updatedAt: now };
+      if (publishAt && Date.parse(publishAt) <= Date.now()) fail(409, 'Waktu terbit sudah lewat. Pilih jadwal baru.');
+      const publishedAt = publishAt ?? (previous && previousTime <= Date.parse(now) && !(Date.parse(previous.unpublishedAt) < previousTime) ? previous.publishedAt : now);
+      const article = { title, description, slug, author, cover, coverAlt, html, publishedAt, updatedAt: now };
       await saveRecord(article);
-      respond(previous ? 200 : 201, { href: '/' + slug, article });
+      respond(previous ? 200 : 201, { href: publishAt ? '' : '/' + slug, article });
     } catch (error) {
       if (!error.status) logger.error(error.message);
       respond(error.status ?? 500, { message: error.status ? error.message : 'Artikel belum tersimpan. Coba lagi.' });
     } finally {
       if (activeSlug) pending.delete(activeSlug);
+      if (ownsSchedule) scheduling = false;
     }
   };
 }

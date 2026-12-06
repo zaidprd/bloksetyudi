@@ -14,11 +14,13 @@ process.env.SIMETRI_DATA_DIR = dataDirectory;
 await Promise.all([mkdir(directory, { recursive: true }), mkdir(mediaDirectory, { recursive: true })]);
 
 // Preserve articles that have already been edited or withdrawn from the admin.
-const initialArticle = 'panel-listrik.json';
-try {
-  await copyFile(join(root, 'src', 'published', initialArticle), join(directory, initialArticle), constants.COPYFILE_EXCL);
-} catch (error) {
-  if (error.code !== 'EEXIST') throw error;
+const initialArticles = ['panel-listrik.json', 'perbedaan-lvmdp-mdp-sdp.json'];
+for (const filename of initialArticles) {
+  try {
+    await copyFile(join(root, 'src', 'published', filename), join(directory, filename), constants.COPYFILE_EXCL);
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+  }
 }
 
 const serveAssets = sirv(join(root, 'dist', 'client'), { etag: true, extensions: ['html'] });

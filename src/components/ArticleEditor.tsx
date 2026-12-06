@@ -26,7 +26,12 @@ const example = [
 type Metadata = { title: string; description: string; slug: string; author: string; cover: string; coverAlt: string };
 type ArticleSummary = { slug: string; title: string; publishedAt: string; updatedAt?: string; unpublishedAt?: string };
 type ManagedArticle = Metadata & ArticleSummary & { html: string };
-type Draft = Partial<Metadata> & { blocks: PartialBlock[]; editing?: ArticleSummary };
+type Draft = Partial<Metadata> & { blocks: PartialBlock[]; editing?: ArticleSummary; scheduleAt?: string };
+
+const scheduleLabel = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' });
+function isScheduled(article?: ArticleSummary) {
+  return Boolean(article && !article.unpublishedAt && Date.parse(article.publishedAt) > Date.now());
+}
 
 async function articleRequest(input: object) {
   const response = await fetch('/__local-publish', {
@@ -84,6 +89,9 @@ export default function ArticleEditor() {
   const [publishedUrl, setPublishedUrl] = useState('');
   const [editing, setEditing] = useState<ArticleSummary | undefined>(draft?.editing);
   const [articles, setArticles] = useState<ArticleSummary[]>([]);
+  const [scheduleAt, setScheduleAt] = useState(draft?.scheduleAt ?? '');
+  const scheduled = isScheduled(editing);
+  const canSchedule = !editing || scheduled || Boolean(editing.unpublishedAt);
   const editor = useCreateBlockNote({
     initialContent: draft?.blocks,
     uploadFile: async file => {
@@ -107,7 +115,7 @@ export default function ArticleEditor() {
   useEffect(() => {
     function saveDraft() {
       try {
-        localStorage.setItem(storageKey, JSON.stringify({ ...metadata, blocks: editor.document, editing }));
+        localStorage.setItem(storageKey, JSON.stringify({ ...metadata, blocks: editor.document, editing, scheduleAt }));
       } catch {
         setStatus('Penyimpanan browser tidak tersedia. Salin draf sebelum menutup halaman.');
       }
@@ -115,7 +123,7 @@ export default function ArticleEditor() {
 
     saveDraft();
     return editor.onChange(saveDraft);
-  }, [editor, metadata, editing]);
+  }, [editor, metadata, editing, scheduleAt]);
 
   async function refreshArticles() {
     const result = await articleRequest({ action: 'list' });
@@ -127,7 +135,7 @@ export default function ArticleEditor() {
   }, []);
 
   async function openArticle(item: ArticleSummary) {
-    if (publishing || editing?.slug === item.slug) return;
+    if (publishing) return;
     if (editor.document.some(block => block.type !== 'paragraph' || (Array.isArray(block.content) && block.content.length))
       && !window.confirm('Buka artikel ini dan ganti draf yang sedang terbuka?')) return;
     setPublishing(true);
@@ -141,7 +149,8 @@ export default function ArticleEditor() {
         author: article.author || 'Admin', cover: article.cover, coverAlt: article.coverAlt,
       });
       setEditing(article);
-      setPublishedUrl(article.unpublishedAt ? '' : '/' + article.slug);
+      setScheduleAt(isScheduled(article) ? new Date(Date.parse(article.publishedAt) + 7 * 60 * 60 * 1000).toISOString().slice(0, 16) : '');
+      setPublishedUrl(article.unpublishedAt || isScheduled(article) ? '' : '/' + article.slug);
       setPreview(false);
       setStatus('Artikel dibuka untuk diedit. URL tetap sama.');
     } catch (error) {
@@ -151,15 +160,16 @@ export default function ArticleEditor() {
     }
   }
 
-  async function unpublishArticle() {
+  async function unpublishArticle(cancelSchedule = false) {
     if (!editing || editing.unpublishedAt || publishing ||
-        !window.confirm('Tarik artikel ini dari daftar publik? Isinya tetap tersimpan di admin.')) return;
+        !window.confirm(cancelSchedule ? 'Batalkan jadwal ini? Isi artikel tetap tersimpan di admin.' : 'Tarik artikel ini dari daftar publik? Isinya tetap tersimpan di admin.')) return;
     setPublishing(true);
     try {
-      const result = await articleRequest({ action: 'unpublish', slug: editing.slug, version: editing.updatedAt ?? editing.publishedAt });
+      const result = await articleRequest({ action: cancelSchedule ? 'cancelSchedule' : 'unpublish', slug: editing.slug, version: editing.updatedAt ?? editing.publishedAt });
       setEditing(result.article);
       setPublishedUrl('');
-      setStatus('Artikel ditarik dari publikasi.');
+      setScheduleAt('');
+      setStatus(cancelSchedule ? 'Jadwal dibatalkan. Isi artikel tetap tersimpan.' : 'Artikel ditarik dari publikasi.');
       await refreshArticles();
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'Artikel belum ditarik.');
@@ -173,6 +183,7 @@ export default function ArticleEditor() {
     editor.replaceBlocks(editor.document, [{ type: 'paragraph' }]);
     setMetadata({ title: '', description: '', slug: '', author: 'Admin', cover: '', coverAlt: '' });
     setEditing(undefined);
+    setScheduleAt('');
     setPublishedUrl('');
     setMarkdown('');
     setPreview(false);
@@ -238,8 +249,12 @@ export default function ArticleEditor() {
     }
   }
 
-  async function publish() {
+  async function publish(schedule = false) {
     if (publishing) return;
+    if (schedule && (!scheduleAt || Date.parse(scheduleAt + ':00+07:00') <= Date.now())) {
+      setStatus('Pilih tanggal dan waktu terbit WIB yang masih akan datang.');
+      return;
+    }
     if (!metadata.title.trim() || !metadata.description.trim() || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(metadata.slug.trim())) {
       setStatus('Isi judul, deskripsi, dan slug. Pakai huruf kecil, angka, dan tanda hubung untuk slug.');
       return;
@@ -253,13 +268,15 @@ export default function ArticleEditor() {
     try {
       const result = await articleRequest({
         ...metadata,
-        action: editing ? 'update' : 'create',
+        action: schedule ? 'schedule' : editing ? 'update' : 'create',
+        ...(schedule && { publishAt: scheduleAt + ':00+07:00' }),
         version: editing?.updatedAt ?? editing?.publishedAt,
         html: editor.blocksToHTMLLossy(editor.document),
       });
       setEditing(result.article);
       setPublishedUrl(result.href);
-      setStatus(editing ? 'Perubahan tersimpan di URL yang sama.' : 'Artikel terbit di website lokal.');
+      if (!schedule) setScheduleAt('');
+      setStatus(schedule ? 'Artikel dijadwalkan pada ' + scheduleLabel.format(new Date(result.article.publishedAt)) + ' WIB.' : editing ? 'Perubahan tersimpan di URL yang sama.' : 'Artikel terbit di website.');
       await refreshArticles();
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'Artikel belum terbit.');
@@ -291,17 +308,21 @@ export default function ArticleEditor() {
     <main className="editor-shell">
       <header className="editor-header">
         <div><p>Simetri BlokSeT Panel</p><h1>Editor artikel</h1></div>
-        <div className="editor-actions"><a href="/artikel">Lihat daftar artikel</a><button type="button" onClick={publish} disabled={publishing}>{publishing ? 'Memproses…' : editing?.unpublishedAt ? 'Terbitkan kembali' : editing ? 'Simpan perubahan' : 'Terbitkan lokal'}</button></div>
+        <div className="editor-actions"><a href="/artikel">Lihat daftar artikel</a><button type="button" onClick={() => publish()} disabled={publishing}>{publishing ? 'Memproses…' : scheduled ? 'Terbitkan sekarang' : editing?.unpublishedAt ? 'Terbitkan kembali' : editing ? 'Simpan perubahan' : 'Terbitkan sekarang'}</button></div>
       </header>
             <section className="editor-card manage-articles" aria-label="Kelola artikel lokal">
         <div className="editor-toolbar"><h2>Kelola artikel lokal</h2><button type="button" className="secondary" onClick={resetEditor} disabled={publishing}>Draf baru</button></div>
         {articles.length ? <ul>{articles.map(item => <li key={item.slug}>
-          <button type="button" className="secondary" disabled={publishing || editing?.slug === item.slug} onClick={() => openArticle(item)}>{item.title}</button>
-          <span>{item.unpublishedAt ? 'Ditarik' : 'Terbit'}</span>
+          <button type="button" className="secondary" disabled={publishing} onClick={() => openArticle(item)}>{item.title}</button>
+          <span>{isScheduled(item) ? 'Terjadwal · ' + scheduleLabel.format(new Date(item.publishedAt)) + ' WIB' : item.unpublishedAt ? 'Belum tayang' : 'Terbit'}</span>
         </li>)}</ul> : <p>Artikel yang diterbitkan dari admin akan tampil di sini.</p>}
-        {editing && !editing.unpublishedAt && <div className="editor-actions"><button type="button" className="secondary" onClick={unpublishArticle} disabled={publishing}>Tarik dari publikasi</button></div>}
+        {canSchedule && <div className="editor-actions">
+          <label className="title-label">Waktu terbit (WIB)<input type="datetime-local" value={scheduleAt} onChange={event => setScheduleAt(event.target.value)} /></label>
+          <button type="button" onClick={() => publish(true)} disabled={publishing}>{scheduled ? 'Simpan jadwal' : 'Jadwalkan terbit'}</button>
+        </div>}
+        {editing && !editing.unpublishedAt && <div className="editor-actions"><button type="button" className="secondary" onClick={() => unpublishArticle(scheduled)} disabled={publishing}>{scheduled ? 'Batalkan jadwal' : 'Tarik dari publikasi'}</button></div>}
       </section>
-      <p className="editor-note">Draf tersimpan di browser ini. Artikel terbit masuk ke daftar artikel di proyek lokal.</p>
+      <p className="editor-note">Draf yang belum dijadwalkan tersimpan di browser ini. Artikel terjadwal tersimpan di server dan akan tampil sesuai waktu WIB yang dipilih.</p>
       <div className="editor-grid">
         <section className="editor-card markdown-card" aria-labelledby="markdown-label">
           <h2 id="markdown-label">Impor Markdown</h2>
