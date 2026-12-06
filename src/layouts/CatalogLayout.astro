@@ -25,6 +25,11 @@ const nav = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      if (typeof HTMLDialogElement !== 'undefined' && 'showModal' in HTMLDialogElement.prototype) {
+        document.documentElement.classList.add('has-menu');
+      }
+    </script>
     <meta name="theme-color" content="#f7f7f0" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -148,7 +153,6 @@ const nav = [
         });
         window.addEventListener('pagehide', closeMenu);
         window.addEventListener('pageshow', closeMenu);
-        document.documentElement.classList.add('has-menu');
       }
     </script>
   </body>
