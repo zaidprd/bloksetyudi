@@ -1,0 +1,42 @@
+---
+const { url, title, label = 'Bagikan' } = Astro.props;
+const link = encodeURIComponent(url);
+const links = [
+  ['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(title + ' ' + url)],
+  ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + link],
+  ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + link],
+];
+---
+<simetri-share class="share" data-url={url}>
+  <p><strong>{label}</strong></p>
+  <ul>
+    {links.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></li>)}
+    <li><button type="button" hidden>Salin tautan</button></li>
+  </ul>
+  <span role="status"></span>
+</simetri-share>
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>('simetri-share')) {
+    const button = group.querySelector('button');
+    const status = group.querySelector('[role=status]');
+    const url = group.dataset.url;
+    if (!button || !status || !url || !navigator.clipboard) continue;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Tautan disalin.';
+      } catch {
+        status.textContent = url;
+      }
+    });
+  }
+</script>
+<style>
+  .share { display:block; }
+  .share ul { display:flex; flex-wrap:wrap; gap:.45rem; list-style:none; padding:0; margin:.5rem 0 0; }
+  .share a,.share button { display:inline-flex; align-items:center; min-height:2.75rem; padding:.35rem .7rem; border:1px solid currentColor; border-radius:.45rem; background:transparent; color:inherit; font:inherit; text-decoration:none; cursor:pointer; }
+  .share button[hidden] { display:none; }
+  .share a:hover,.share button:hover { background:#e5f0e8; color:#174a42; }
+  .share span { overflow-wrap:anywhere; }
+</style>

@@ -1,0 +1,58 @@
+---
+import ArticleFrame from './ArticleFrame';
+import ShareLinks from './ShareLinks.astro';
+import { bloksetImage, typeImage, whatsapp } from '../data/catalog';
+
+const { title, url } = Astro.props;
+const path = new URL(url).pathname;
+const topics = [
+  ['Panel BlokSeT', '/apa-itu-panel-blokset'],
+  ['Panel Listrik', '/panel-listrik'],
+  ['Panel Matrix', '/panel-matrix'],
+  ['Panel Maker Indonesia', '/'],
+];
+const guides = [
+  { href: '/apa-itu-panel-blokset', title: 'Apa Itu Panel BlokSeT? Fungsi, 5 Tipe, dan Panduan Pemilihan', image: bloksetImage },
+  { href: '/panel-blokset-tipe-d', title: 'Panel BlokSeT Tipe D untuk LVMDP', image: typeImage('D') },
+  { href: '/panel-blokset-tipe-dc', title: 'Panel BlokSeT Tipe Dc untuk Kapasitor Bank', image: typeImage('Dc') },
+  { href: '/panel-listrik', title: 'Panel Listrik dan Cara Memilihnya', image: bloksetImage },
+].filter(guide => guide.href !== path).slice(0, 3);
+---
+<div class="article-end">
+  <nav aria-label="Topik artikel">
+    <h2>Jelajahi topik</h2>
+    <ul class="topics">
+      {topics.map(([name, href]) => <li><a href={href}>{name}</a></li>)}
+    </ul>
+  </nav>
+  <ShareLinks url={url} title={title} label="Bagikan artikel" />
+  <section aria-labelledby="related-title">
+    <h2 id="related-title">Artikel terkait</h2>
+    <ul class="related">
+      {guides.map(guide => <li><a href={guide.href}>
+        <span aria-hidden="true"><ArticleFrame title={guide.title} image={guide.image} /></span>
+        <strong>{guide.title}</strong>
+      </a></li>)}
+    </ul>
+    <a href="/artikel">Lihat semua artikel</a>
+  </section>
+  <section class="consult">
+    <h2>Sudah punya diagram satu garis?</h2>
+    <p>Bahas kebutuhan panel dan data penawaran proyek dengan Tri Yudhi.</p>
+    <a class="btn btn-lime" href={whatsapp()}>Diskusikan proyek lewat WhatsApp</a>
+  </section>
+</div>
+
+<style>
+  .article-end { display:grid; gap:1.5rem; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--line); }
+  .article-end section { margin:0; }
+  .topics,.related { list-style:none; padding:0; margin:0 0 .7rem; display:grid; gap:.65rem; }
+  .topics { display:flex; flex-wrap:wrap; }
+  .topics a { display:inline-flex; align-items:center; min-height:2.75rem; padding:.25rem .75rem; border-radius:2rem; background:#e5f0e8; }
+  .related { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .related a { display:block; height:100%; padding:.55rem; border:1px solid var(--line); background:white; border-radius:.65rem; }
+  .related strong { display:block; margin:.5rem 0 .15rem; line-height:1.35; }
+  .consult { padding:1.15rem; background:#e5f0e8; border-radius:.7rem; }
+  .consult a { margin-top:.7rem; }
+  @media(max-width:540px) { .related { grid-template-columns:minmax(0,1fr); } }
+</style>

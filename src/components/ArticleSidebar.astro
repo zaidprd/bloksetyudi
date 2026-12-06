@@ -3,6 +3,11 @@
   <h2>Tri Yudhi</h2>
   <p>Kontak konsultasi panel listrik Simetri.</p>
   <a href="/about">Profil Tri Yudhi</a>
+  <h2>Panduan pembaca</h2>
+  <ul>
+    {Astro.url.pathname.replace(/\/$/, '') !== '/apa-itu-panel-blokset' && <li><a href="/apa-itu-panel-blokset">Panduan utama BlokSeT</a></li>}
+    <li><a href="/artikel">Semua artikel panel</a></li>
+  </ul>
   <h2>Katalog Simetri</h2>
   <ul>
     <li><a href="/panel-blokset">Panel BlokSeT</a></li>
@@ -14,6 +19,7 @@
   .reading-sidebar { position:sticky; top:6rem; padding:1.25rem; background:#fff; border:1px solid var(--line); border-radius:.7rem; }
   img { width:64px; height:64px; object-fit:cover; border-radius:50%; margin-bottom:.75rem; }
   h2 { font-size:1.2rem; line-height:1.25; margin-bottom:.55rem; }
+  ul + h2 { margin-top:1rem; }
   p { line-height:1.5; }
   a { color:#235e53; text-decoration:underline; text-underline-offset:.18em; }
   .reading-sidebar > a { display:block; margin:.65rem 0 1rem; }

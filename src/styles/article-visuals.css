@@ -74,7 +74,7 @@
 .simetri-spotlight strong { display: block; font-size: 1.12rem; }
 .simetri-spotlight p { margin: .45rem 0 .65rem; }
 .simetri-spotlight a { color: #135249; text-decoration: underline; font-weight: 750; }
-.simetri-article-media figure:has(img),
+.simetri-article-media figure:not(.simetri-frame):has(img),
 .simetri-article-media .bn-file-and-caption-wrapper:has(img) {
   padding: .9rem;
   margin: 1.3rem 0;
@@ -83,7 +83,7 @@
   border-radius: .7rem;
   background: #fff;
 }
-.simetri-article-media figure:has(img)::before,
+.simetri-article-media figure:not(.simetri-frame):has(img)::before,
 .simetri-article-media .bn-file-and-caption-wrapper:has(img)::before {
   content: 'SIMETRI BLOKSET PANEL';
   display: block;
