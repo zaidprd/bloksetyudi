@@ -9,5 +9,10 @@ data
 src/published/*
 !src/published/panel-listrik.json
 !src/published/perbedaan-lvmdp-mdp-sdp.json
+!src/published/checklist-penawaran-panel-blokset.json
+!src/published/blokset-mf-vs-mw-mcc.json
+!src/published/form-3b-vs-4b-panel-blokset.json
+!src/published/icw-panel-icu-pemutus.json
+!src/published/checklist-fat-panel-blokset.json
 public/uploads/articles
 *.zip

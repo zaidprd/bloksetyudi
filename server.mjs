@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import sirv from 'sirv';
 import { handler } from './dist/server/entry.mjs';
 import { createArticleHandler } from './src/lib/local-publishing.mjs';
+import { editorialArticleSlugs } from './src/data/editorial-articles.mjs';
 
 const root = process.cwd();
 const dataDirectory = resolve(process.env.SIMETRI_DATA_DIR || './data');
@@ -14,8 +15,9 @@ process.env.SIMETRI_DATA_DIR = dataDirectory;
 await Promise.all([mkdir(directory, { recursive: true }), mkdir(mediaDirectory, { recursive: true })]);
 
 // Preserve articles that have already been edited or withdrawn from the admin.
-const initialArticles = ['panel-listrik.json', 'perbedaan-lvmdp-mdp-sdp.json'];
-for (const filename of initialArticles) {
+const initialArticles = ['panel-listrik', 'perbedaan-lvmdp-mdp-sdp', ...editorialArticleSlugs];
+for (const slug of initialArticles) {
+  const filename = slug + '.json';
   try {
     await copyFile(join(root, 'src', 'published', filename), join(directory, filename), constants.COPYFILE_EXCL);
   } catch (error) {
