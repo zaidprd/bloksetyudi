@@ -119,11 +119,19 @@ const serveMedia = sirv(mediaDirectory, { dev: true, etag: true, extensions: [] 
 const manageArticles = createArticleHandler({ root, directory, mediaDirectory });
 
 function serve(req, res, privateAdmin) {
-  const path = new URL(req.url, 'http://localhost').pathname;
+  const requestUrl = new URL(req.url, 'http://localhost');
+  const path = requestUrl.pathname;
   const isAdmin = /^\/admin(?:\/|$)/.test(path) || path === '/__local-publish';
   if (isAdmin && !privateAdmin) {
     res.writeHead(404);
     return res.end('Not found');
+  }
+  const host = req.headers.host?.toLowerCase();
+  if (!privateAdmin && (host === 'www.simetribloksetpanel.com' || host === 'www.simetribloksetpanel.com:443' || host === 'www.simetribloksetpanel.com:80')) {
+    res.writeHead(308, {
+      Location: 'https://simetribloksetpanel.com' + path + requestUrl.search,
+    });
+    return res.end();
   }
   if (path === '/__local-publish') return void manageArticles(req, res);
   if (path.startsWith('/uploads/articles/')) {
