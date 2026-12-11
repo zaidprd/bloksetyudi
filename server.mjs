@@ -118,7 +118,9 @@ for (const slug of approvedEditorialSlugs) {
 const serveAssets = sirv(join(root, 'dist', 'client'), { etag: true, extensions: ['html'] });
 const serveMedia = sirv(mediaDirectory, { dev: true, etag: true, extensions: [] });
 const manageArticles = createArticleHandler({ root, directory, mediaDirectory });
-const editorialBatch = await scheduleEditorialBatch({ root, dataDirectory, byFilename, occupiedDays, publicationDay, manageArticles });
+const batchOptions = { root, dataDirectory, byFilename, occupiedDays, publicationDay, manageArticles };
+const editorialBatch = await scheduleEditorialBatch(batchOptions);
+const fatBatch = await scheduleEditorialBatch(batchOptions, true);
 
 function serve(req, res, privateAdmin) {
   const requestUrl = new URL(req.url, 'http://localhost');
@@ -141,7 +143,7 @@ function serve(req, res, privateAdmin) {
     return serveMedia(req, res, () => { res.writeHead(404); res.end('Not found'); });
   }
   if (!privateAdmin && path === '/sitemap-0.xml') {
-    res.setHeader('Simetri-Editorial-Batch', 'december-2026; added=' + editorialBatch.added + '; existing=' + editorialBatch.existing);
+    res.setHeader('Simetri-Editorial-Batch', 'december-2026; added=' + editorialBatch.added + '; existing=' + editorialBatch.existing + '; fat-added=' + fatBatch.added);
   }
   serveAssets(req, res, () => handler(req, res, () => { res.writeHead(404); res.end('Not found'); }));
 }
