@@ -39,7 +39,7 @@ function allowedArticleLink(href) {
   try {
     const url = new URL(href, 'https://simetribloksetpanel.com');
     if (!['https:', 'http:'].includes(url.protocol)) return false;
-    const allowedDomains = ['simetribloksetpanel.com', 'se.com', 'wikipedia.org', 'esdm.go.id'];
+    const allowedDomains = ['simetribloksetpanel.com', 'se.com', 'schneider-electric.com', 'wikipedia.org', 'esdm.go.id'];
     return allowedDomains.some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain));
   } catch { return false; }
 }

@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path';
 import sirv from 'sirv';
 import { handler } from './dist/server/entry.mjs';
 import { createArticleHandler } from './src/lib/local-publishing.mjs';
+import { scheduleEditorialBatch } from './src/lib/schedule-editorial-batch.mjs';
 import { approvedEditorialSlugs, editorialArticleSlugs, suspendedEditorialSlugs } from './src/data/editorial-articles.mjs';
 import { editorialDraftBaselines } from './src/data/editorial-draft-baselines.mjs';
 
@@ -117,6 +118,7 @@ for (const slug of approvedEditorialSlugs) {
 const serveAssets = sirv(join(root, 'dist', 'client'), { etag: true, extensions: ['html'] });
 const serveMedia = sirv(mediaDirectory, { dev: true, etag: true, extensions: [] });
 const manageArticles = createArticleHandler({ root, directory, mediaDirectory });
+const editorialBatch = await scheduleEditorialBatch({ root, dataDirectory, byFilename, occupiedDays, publicationDay, manageArticles });
 
 function serve(req, res, privateAdmin) {
   const requestUrl = new URL(req.url, 'http://localhost');
@@ -137,6 +139,9 @@ function serve(req, res, privateAdmin) {
   if (path.startsWith('/uploads/articles/')) {
     req.url = req.url.slice('/uploads/articles'.length);
     return serveMedia(req, res, () => { res.writeHead(404); res.end('Not found'); });
+  }
+  if (!privateAdmin && path === '/sitemap-0.xml') {
+    res.setHeader('Simetri-Editorial-Batch', 'december-2026; added=' + editorialBatch.added + '; existing=' + editorialBatch.existing);
   }
   serveAssets(req, res, () => handler(req, res, () => { res.writeHead(404); res.end('Not found'); }));
 }
